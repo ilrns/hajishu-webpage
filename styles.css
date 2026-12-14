@@ -1,4 +1,8 @@
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* 本地字体：按站点实际用字子集化的单文件；新增文案若出现未收录汉字会回退到系统字体。 */
+@font-face{font-family:'Ma Shan Zheng';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ma-shan-zheng.woff2) format('woff2');}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-sc.woff2) format('woff2');}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
