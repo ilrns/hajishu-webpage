@@ -1,6 +1,9 @@
-# Cloudflare Pages 项目配置
+# Cloudflare Workers 静态资源部署配置
 # 构建命令：npm run build:h5
-# 构建输出目录：dist/build/h5
+# 部署命令：npx wrangler deploy
 name = "hajishu-webpage"
-pages_build_output_dir = "dist/build/h5"
 compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./dist/build/h5"
+not_found_handling = "single-page-application"
