@@ -1,0 +1,523 @@
+﻿[
+  {
+    "id": "p-df-001",
+    "title": "反向摸金",
+    "subtitle": "避开指定复活点，完成 5 次撤离",
+    "desc": "板板指定复活点，避开它完成 5 次成功撤离，任务与保底同时达成才结单。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "pc",
+    "serviceType": "趣味",
+    "priceFrom": true,
+    "guaranteeAmount": "2088W",
+    "tags": [
+      { "id": "t-hot", "name": "推荐", "tone": "hot" },
+      { "id": "t-safe", "name": "纯手打", "tone": "cyan" }
+    ],
+    "cover": { "src": "/static/logo.png", "label": "端游趣味 · 反向摸金", "alt": "反向摸金" },
+    "price": { "amount": 588, "unit": "单" },
+    "sales": 286,
+    "rating": 4.9,
+    "guarantee": "保底 2088W 起",
+    "badges": ["端游", "趣味"],
+    "status": "on",
+    "gallery": [
+      { "src": "/static/logo.png", "label": "反向摸金 · 展示图" },
+      { "src": "/static/logo.png", "label": "结算截图" }
+    ],
+    "intro": "按板板指定的复活点反向撤离，完成指定次数且达到保底金额后结单，过程支持录屏。",
+    "highlights": ["复活点由板板指定", "任务 + 保底双达标结单", "全程纯手打可录屏"],
+    "specs": [
+      {
+        "id": "spec-count",
+        "name": "完成次数",
+        "required": true,
+        "options": [
+          { "id": "opt-c1", "name": "3 次", "priceDelta": -120 },
+          { "id": "opt-c2", "name": "5 次", "priceDelta": 0 },
+          { "id": "opt-c3", "name": "8 次", "priceDelta": 180 }
+        ]
+      },
+      {
+        "id": "spec-time",
+        "name": "预约档期",
+        "options": [
+          { "id": "opt-t1", "name": "常规排队", "priceDelta": 0 },
+          { "id": "opt-t2", "name": "优先排队", "priceDelta": 60 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "保底达标", "desc": "未达保底免费补至达标", "level": "plus" },
+      { "id": "g-2", "name": "录屏可查", "desc": "关键局提供录屏", "level": "basic" }
+    ],
+    "rules": [
+      { "id": "r-1", "title": "结单规则", "desc": "任务次数与保底金额同时达成才算结单。", "group": "purchase" },
+      { "id": "r-2", "title": "售后说明", "desc": "完成后 24 小时内可提交售后。", "group": "after" }
+    ],
+    "faq": [
+      { "id": "f-1", "question": "可以指定地图吗？", "answer": "可以，在订单备注中说明，客服确认后安排。" }
+    ],
+    "minQty": 1,
+    "maxQty": 5,
+    "bookingRequired": true,
+    "estimatedTime": "约 2 - 5 小时",
+    "defaultSpecIds": ["opt-c2", "opt-t1"]
+  },
+  {
+    "id": "p-df-002",
+    "title": "无声撤离",
+    "subtitle": "不开枪撤离，考验路线与耐心",
+    "desc": "全程不开枪完成撤离，路线由打手规划，适合想体验纯摸金节奏的板板。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "pc",
+    "serviceType": "趣味",
+    "priceFrom": true,
+    "guaranteeAmount": "1088W",
+    "tags": [{ "id": "t-new", "name": "上新", "tone": "new" }],
+    "cover": { "src": "/static/logo.png", "label": "端游趣味 · 无声撤离", "alt": "无声撤离" },
+    "price": { "amount": 258, "unit": "单" },
+    "sales": 168,
+    "rating": 4.8,
+    "guarantee": "保底 1088W 起",
+    "badges": ["端游", "趣味"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "无声撤离 · 展示图" }],
+    "intro": "以潜行路线为主，尽量避免交火完成撤离，按局结算并同步收益截图。",
+    "highlights": ["全程潜行路线", "收益截图同步", "失败自动补局"],
+    "specs": [
+      {
+        "id": "spec-count",
+        "name": "局数",
+        "required": true,
+        "options": [
+          { "id": "opt-c1", "name": "3 局", "priceDelta": 0 },
+          { "id": "opt-c2", "name": "5 局", "priceDelta": 160 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "失败补局", "desc": "撤离失败不计入有效局", "level": "basic" }
+    ],
+    "rules": [
+      { "id": "r-1", "title": "服务说明", "desc": "遭遇强制交火导致的失败不计入有效局。", "group": "service" }
+    ],
+    "faq": [{ "id": "f-1", "question": "可以带朋友吗？", "answer": "可以，多人同行价格另议。" }],
+    "minQty": 1,
+    "maxQty": 5,
+    "bookingRequired": true,
+    "estimatedTime": "约 1 - 3 小时",
+    "defaultSpecIds": ["opt-c1"]
+  },
+  {
+    "id": "p-df-003",
+    "title": "三图连穿",
+    "subtitle": "连续三张地图撤离，一气呵成",
+    "desc": "连续完成三张不同地图的撤离，中途失败则重新开始，适合追求完整流程的板板。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "pc",
+    "serviceType": "趣味",
+    "priceFrom": true,
+    "guaranteeAmount": "3888W",
+    "tags": [{ "id": "t-comp", "name": "包赔", "tone": "gold" }],
+    "cover": { "src": "/static/logo.png", "label": "端游趣味 · 三图连穿", "alt": "三图连穿" },
+    "price": { "amount": 888, "unit": "单" },
+    "sales": 96,
+    "rating": 4.9,
+    "guarantee": "保底 3888W 起",
+    "badges": ["端游", "趣味"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "三图连穿 · 展示图" }],
+    "intro": "按约定顺序连续三张地图撤离，中途失败重新开始，保底金额优先结算。",
+    "highlights": ["三图连续撤离", "失败重开不额外收费", "保底优先结算"],
+    "specs": [
+      {
+        "id": "spec-mode",
+        "name": "难度",
+        "required": true,
+        "options": [
+          { "id": "opt-m1", "name": "常规", "priceDelta": 0 },
+          { "id": "opt-m2", "name": "高难", "priceDelta": 220 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "重开免费", "desc": "中途失败重开不额外收费", "level": "pro" }
+    ],
+    "rules": [
+      { "id": "r-1", "title": "结单规则", "desc": "三图全部撤离成功且达到保底后结单。", "group": "purchase" }
+    ],
+    "faq": [{ "id": "f-1", "question": "可以换地图顺序吗？", "answer": "可以提前与客服约定顺序。" }],
+    "minQty": 1,
+    "maxQty": 3,
+    "bookingRequired": true,
+    "estimatedTime": "约 3 - 6 小时",
+    "defaultSpecIds": ["opt-m1"]
+  },
+  {
+    "id": "p-df-004",
+    "title": "小目标",
+    "subtitle": "单局超 1000W 才计入保底",
+    "desc": "只计单局超过 1000W 的部分为保底进度，默认高收益地图，适合手游碎片时间。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "mobile",
+    "serviceType": "趣味",
+    "priceFrom": true,
+    "guaranteeAmount": "328W",
+    "tags": [{ "id": "t-new", "name": "上新", "tone": "new" }],
+    "cover": { "src": "/static/logo.png", "label": "手游趣味 · 小目标", "alt": "小目标" },
+    "price": { "amount": 288, "unit": "单" },
+    "sales": 214,
+    "rating": 4.7,
+    "guarantee": "保底 328W 起",
+    "badges": ["手游", "趣味"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "小目标 · 展示图" }],
+    "intro": "单局收益超过 1000W 的部分计入保底进度，达到约定金额后结单。",
+    "highlights": ["只计超额部分", "默认高收益地图", "支持指定时段"],
+    "specs": [
+      {
+        "id": "spec-target",
+        "name": "保底目标",
+        "required": true,
+        "options": [
+          { "id": "opt-g1", "name": "328W", "priceDelta": 0 },
+          { "id": "opt-g2", "name": "688W", "priceDelta": 180 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "未达标补单", "desc": "未达保底免费补至达标", "level": "plus" }
+    ],
+    "rules": [
+      { "id": "r-1", "title": "结单规则", "desc": "保底进度以单局超额部分累计计算。", "group": "purchase" }
+    ],
+    "faq": [{ "id": "f-1", "question": "手游和端游账号通用吗？", "answer": "不通用，下单时请确认端别。" }],
+    "minQty": 1,
+    "maxQty": 5,
+    "bookingRequired": true,
+    "estimatedTime": "约 2 - 4 小时",
+    "defaultSpecIds": ["opt-g1"]
+  },
+  {
+    "id": "p-df-005",
+    "title": "双人成行",
+    "subtitle": "两人同屏，五阶段依次通关",
+    "desc": "与搭子一起完成五个阶段的撤离任务，可同步或依次进行。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "mobile",
+    "serviceType": "趣味",
+    "priceFrom": true,
+    "guaranteeAmount": "1888W",
+    "tags": [{ "id": "t-hot", "name": "推荐", "tone": "hot" }],
+    "cover": { "src": "/static/logo.png", "label": "手游趣味 · 双人成行", "alt": "双人成行" },
+    "price": { "amount": 520, "unit": "单" },
+    "sales": 143,
+    "rating": 4.9,
+    "guarantee": "保底 1888W 起",
+    "badges": ["手游", "趣味"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "双人成行 · 展示图" }],
+    "intro": "双人协作完成五个阶段任务，阶段目标与保底同时达成后结单。",
+    "highlights": ["五人阶段任务", "可同步或依次进行", "双人全程语音"],
+    "specs": [
+      {
+        "id": "spec-mode",
+        "name": "进行方式",
+        "required": true,
+        "options": [
+          { "id": "opt-m1", "name": "依次进行", "priceDelta": 0 },
+          { "id": "opt-m2", "name": "同步进行", "priceDelta": 80 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "阶段补做", "desc": "未完成阶段免费补做", "level": "plus" }
+    ],
+    "rules": [
+      { "id": "r-1", "title": "结单规则", "desc": "五个阶段全部完成后结单。", "group": "purchase" }
+    ],
+    "faq": [{ "id": "f-1", "question": "可以三人一起吗？", "answer": "可以，额外人数价格另议。" }],
+    "minQty": 1,
+    "maxQty": 3,
+    "bookingRequired": true,
+    "estimatedTime": "约 2 - 4 小时",
+    "defaultSpecIds": ["opt-m1"]
+  },
+  {
+    "id": "p-df-006",
+    "title": "哈吉鼠联名",
+    "subtitle": "联名趣味单，限量开放",
+    "desc": "联名限定玩法，限量开放，具体内容以客服确认为准。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "mobile",
+    "serviceType": "联名",
+    "priceFrom": false,
+    "guaranteeAmount": "5888W",
+    "tags": [{ "id": "t-deal", "name": "限量", "tone": "hot" }],
+    "cover": { "src": "/static/logo.png", "label": "联名趣味单", "alt": "哈吉鼠联名" },
+    "price": { "amount": 888, "unit": "单" },
+    "originalPrice": { "amount": 5888, "unit": "单" },
+    "sales": 42,
+    "rating": 5,
+    "guarantee": "保底 5888W",
+    "badges": ["联名", "限量"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "联名展示图" }],
+    "intro": "联名限定服务，档期与内容由客服一对一确认，售完即止。",
+    "highlights": ["限量开放", "一对一确认内容", "含联名头像框"],
+    "specs": [
+      {
+        "id": "spec-time",
+        "name": "档期",
+        "required": true,
+        "options": [
+          { "id": "opt-t1", "name": "常规档期", "priceDelta": 0 },
+          { "id": "opt-t2", "name": "指定档期", "priceDelta": 120 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "限量保障", "desc": "档期确认后不可转让", "level": "basic" }
+    ],
+    "rules": [{ "id": "r-1", "title": "服务说明", "desc": "联名内容以客服最终确认为准。", "group": "purchase" }],
+    "faq": [{ "id": "f-1", "question": "还会补货吗？", "answer": "视档期安排，可关注活动页通知。" }],
+    "minQty": 1,
+    "maxQty": 2,
+    "bookingRequired": true,
+    "estimatedTime": "以客服确认为准",
+    "defaultSpecIds": ["opt-t1"]
+  },
+  {
+    "id": "p-df-007",
+    "title": "环线巡游",
+    "subtitle": "不同复活点撤离，凑够指定个数",
+    "desc": "从不同复活点成功撤离，凑够约定个数即可结单，适合想跑图熟悉地图的板板。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "mobile",
+    "serviceType": "推荐",
+    "priceFrom": true,
+    "guaranteeAmount": "2088W",
+    "tags": [{ "id": "t-hot", "name": "推荐", "tone": "hot" }],
+    "cover": { "src": "/static/logo.png", "label": "手游推荐 · 环线巡游", "alt": "环线巡游" },
+    "price": { "amount": 428, "unit": "单" },
+    "sales": 187,
+    "rating": 4.8,
+    "guarantee": "保底 2088W 起",
+    "badges": ["手游", "推荐"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "环线巡游 · 展示图" }],
+    "intro": "从不同复活点完成撤离，凑够指定个数后结单，过程中同步路线讲解。",
+    "highlights": ["覆盖多个复活点", "含路线讲解", "支持录屏复盘"],
+    "specs": [
+      {
+        "id": "spec-count",
+        "name": "撤离点数",
+        "required": true,
+        "options": [
+          { "id": "opt-c1", "name": "3 个", "priceDelta": 0 },
+          { "id": "opt-c2", "name": "5 个", "priceDelta": 160 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "凑数保障", "desc": "未凑够免费补至达标", "level": "plus" }
+    ],
+    "rules": [{ "id": "r-1", "title": "结单规则", "desc": "不同复活点各计一次，重复不计。", "group": "purchase" }],
+    "faq": [{ "id": "f-1", "question": "可以端游吗？", "answer": "端游同类服务可咨询客服定制。" }],
+    "minQty": 1,
+    "maxQty": 5,
+    "bookingRequired": true,
+    "estimatedTime": "约 2 - 3 小时",
+    "defaultSpecIds": ["opt-c1"]
+  },
+  {
+    "id": "p-df-008",
+    "title": "小金收集",
+    "subtitle": "累计带出 20 个相同小金",
+    "desc": "累计带出约定数量的相同小金，数量达标即结单，支持每日进度同步。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "mobile",
+    "serviceType": "推荐",
+    "priceFrom": true,
+    "guaranteeAmount": "3088W",
+    "tags": [{ "id": "t-new", "name": "上新", "tone": "new" }],
+    "cover": { "src": "/static/logo.png", "label": "手游推荐 · 小金收集", "alt": "小金收集" },
+    "price": { "amount": 688, "unit": "单" },
+    "sales": 121,
+    "rating": 4.7,
+    "guarantee": "保底 3088W 起",
+    "badges": ["手游", "推荐"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "小金收集 · 展示图" }],
+    "intro": "按约定数量收集相同小金并成功带出，每日同步进度截图。",
+    "highlights": ["数量达标即结单", "每日进度同步", "未达标按比例补"],
+    "specs": [
+      {
+        "id": "spec-count",
+        "name": "目标数量",
+        "required": true,
+        "options": [
+          { "id": "opt-c1", "name": "10 个", "priceDelta": -180 },
+          { "id": "opt-c2", "name": "20 个", "priceDelta": 0 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "按比例补", "desc": "未达标按缺口补刷", "level": "plus" }
+    ],
+    "rules": [{ "id": "r-1", "title": "结单规则", "desc": "未带出的不计入数量。", "group": "purchase" }],
+    "faq": [{ "id": "f-1", "question": "必须相同小金吗？", "answer": "是，需为同一种小金。" }],
+    "minQty": 1,
+    "maxQty": 3,
+    "bookingRequired": true,
+    "estimatedTime": "约 1 - 2 天",
+    "defaultSpecIds": ["opt-c2"]
+  },
+  {
+    "id": "p-df-009",
+    "title": "基础护航",
+    "subtitle": "按局计费，稳定撤离",
+    "desc": "基础护航服务，按局结算，适合日常摸金与稳定收益。",
+    "categoryId": "cat-base",
+    "gameId": "g-df",
+    "platform": "pc",
+    "serviceType": "基础",
+    "priceFrom": false,
+    "tags": [{ "id": "t-safe", "name": "纯手打", "tone": "cyan" }],
+    "cover": { "src": "/static/logo.png", "label": "基础护航", "alt": "基础护航" },
+    "price": { "amount": 98, "unit": "局" },
+    "sales": 962,
+    "rating": 4.8,
+    "guarantee": "炸单补门票",
+    "badges": ["端游", "基础"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "基础护航 · 展示图" }],
+    "intro": "按局提供基础护航，全程纯手打，撤离失败按规则补门票。",
+    "highlights": ["按局计费", "撤离失败补门票", "支持包卡"],
+    "specs": [
+      {
+        "id": "spec-num",
+        "name": "局数",
+        "required": true,
+        "options": [
+          { "id": "opt-n1", "name": "1 局", "priceDelta": 0 },
+          { "id": "opt-n2", "name": "3 局", "priceDelta": 180 },
+          { "id": "opt-n3", "name": "5 局", "priceDelta": 320 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "炸单补门票", "desc": "按区域补对应门票", "level": "basic" }
+    ],
+    "rules": [{ "id": "r-1", "title": "结单规则", "desc": "撤离成功即计一局，失败按规则补门票。", "group": "purchase" }],
+    "faq": [{ "id": "f-1", "question": "包卡吗？", "answer": "默认包过点卡，核心区卡可加价。" }],
+    "minQty": 1,
+    "maxQty": 10,
+    "bookingRequired": true,
+    "estimatedTime": "按局安排",
+    "defaultSpecIds": ["opt-n2"]
+  },
+  {
+    "id": "p-df-010",
+    "title": "炸单包赔",
+    "subtitle": "高价值对局，失败按标准补偿",
+    "desc": "面向高价值对局的护航方案，撤离失败按约定标准补偿门票与时间。",
+    "categoryId": "cat-base",
+    "gameId": "g-df",
+    "platform": "pc",
+    "serviceType": "基础",
+    "priceFrom": false,
+    "tags": [{ "id": "t-comp", "name": "包赔", "tone": "gold" }],
+    "cover": { "src": "/static/logo.png", "label": "炸单包赔", "alt": "炸单包赔" },
+    "price": { "amount": 128, "unit": "局" },
+    "sales": 436,
+    "rating": 4.8,
+    "guarantee": "失败按标准补偿",
+    "badges": ["端游", "包赔"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "炸单包赔 · 展示图" }],
+    "intro": "适合携带高价值物资的对局，失败按区域标准补门票并补时。",
+    "highlights": ["高价值对局适用", "失败补门票 + 补时", "优先安排老打手"],
+    "specs": [
+      {
+        "id": "spec-area",
+        "name": "区域",
+        "required": true,
+        "options": [
+          { "id": "opt-a1", "name": "常规区域", "priceDelta": 0 },
+          { "id": "opt-a2", "name": "高价值区域", "priceDelta": 60 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "双补", "desc": "补门票同时补时", "level": "pro" }
+    ],
+    "rules": [{ "id": "r-1", "title": "补偿标准", "desc": "补偿以客服确认的区域标准为准。", "group": "after" }],
+    "faq": [{ "id": "f-1", "question": "保险箱算包赔吗？", "answer": "以实际带出价值与客服确认为准。" }],
+    "minQty": 1,
+    "maxQty": 6,
+    "bookingRequired": true,
+    "estimatedTime": "按局安排",
+    "defaultSpecIds": ["opt-a1"]
+  },
+  {
+    "id": "p-df-011",
+    "title": "哈吉鼠陪玩",
+    "subtitle": "开黑陪伴，边打边聊",
+    "desc": "端游手游都能陪，适合想找人开黑或边玩边学的板板。",
+    "categoryId": "cat-play",
+    "gameId": "g-df",
+    "platform": "both",
+    "serviceType": "陪玩",
+    "priceFrom": false,
+    "tags": [{ "id": "t-priority", "name": "秒接单", "tone": "default" }],
+    "cover": { "src": "/static/logo.png", "label": "哈吉鼠陪玩", "alt": "哈吉鼠陪玩" },
+    "price": { "amount": 68, "unit": "小时" },
+    "sales": 1286,
+    "rating": 4.9,
+    "guarantee": "可试听 · 可换人",
+    "badges": ["双端", "陪玩"],
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "陪玩展示图" }],
+    "intro": "提供开黑陪伴与新手讲解，可指定声音风格与玩法模式。",
+    "highlights": ["端游手游都能陪", "支持声音风格选择", "首次不满意可换人"],
+    "specs": [
+      {
+        "id": "spec-time",
+        "name": "时长",
+        "required": true,
+        "options": [
+          { "id": "opt-t1", "name": "1 小时", "priceDelta": 0 },
+          { "id": "opt-t2", "name": "3 小时", "priceDelta": 120 }
+        ]
+      },
+      {
+        "id": "spec-voice",
+        "name": "声音偏好",
+        "options": [
+          { "id": "opt-v1", "name": "不限", "priceDelta": 0 },
+          { "id": "opt-v2", "name": "青年音", "priceDelta": 0 },
+          { "id": "opt-v3", "name": "少女音", "priceDelta": 10 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "可换人", "desc": "10 分钟内不满意免费更换", "level": "basic" }
+    ],
+    "rules": [{ "id": "r-1", "title": "服务进行中", "desc": "请保持基本礼貌，禁止违规话题。", "group": "service" }],
+    "faq": [{ "id": "f-1", "question": "可以只聊天吗？", "answer": "可以，备注即可。" }],
+    "minQty": 1,
+    "maxQty": 8,
+    "bookingRequired": true,
+    "estimatedTime": "按预约时长",
+    "defaultSpecIds": ["opt-t1", "opt-v1"]
+  }
+]

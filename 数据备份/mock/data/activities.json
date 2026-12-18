@@ -1,0 +1,113 @@
+[
+  {
+    "id": "act-001",
+    "gameId": "g-df",
+    "title": "新赛季代肝返现",
+    "subtitle": "累计代肝最高返 30% 服务金",
+    "cover": { "src": "/static/logo.png", "label": "代肝返现", "alt": "代肝返现" },
+    "banner": { "src": "/static/logo.png", "label": "代肝返现" },
+    "status": "ongoing",
+    "startAt": "2026-12-01 00:00",
+    "endAt": "2026-12-31 23:59",
+    "tags": [
+      { "id": "t-hot", "name": "限时", "tone": "hot" },
+      { "id": "t-deal", "name": "返现", "tone": "gold" }
+    ],
+    "highlights": ["累计消费阶梯返现", "返现可抵扣下一单", "活动期内每日可参与"],
+    "playIds": ["play-001"],
+    "content": [
+      "活动期内完成三角洲行动代肝订单，按累计实付金额计算返现档位。",
+      "返现金额以客服确认为准，将在订单完成后 24 小时内发放。"
+    ],
+    "rewards": [
+      { "id": "aw-1", "level": "累计 1 单", "condition": "实付 ≥ 88 元", "reward": "返 8% 服务金", "stock": 999 },
+      { "id": "aw-2", "level": "累计 3 单", "condition": "实付 ≥ 268 元", "reward": "返 15% 服务金", "stock": 300 },
+      { "id": "aw-3", "level": "累计 6 单", "condition": "实付 ≥ 588 元", "reward": "返 30% 服务金", "stock": 100 }
+    ],
+    "rules": [
+      { "id": "ar-1", "title": "参与资格", "desc": "活动期间完成的订单均计入累计金额。" },
+      { "id": "ar-2", "title": "发放时间", "desc": "订单完成后 24 小时内发放，遇节假日顺延。" },
+      { "id": "ar-3", "title": "使用限制", "desc": "返现金不可提现，仅可抵扣服务费用。" }
+    ],
+    "joinGuide": ["选择代肝服务并生成订单草稿", "发送草稿给客服确认", "完成服务后等待返现到账"],
+    "serviceTip": "活动详情可咨询在线客服，以客服确认为准。"
+  },
+  {
+    "id": "act-002",
+    "gameId": "g-df",
+    "title": "周末烽火双倍积分",
+    "subtitle": "周五至周日下单积分翻倍",
+    "cover": { "src": "/static/logo.png", "label": "双倍积分", "alt": "双倍积分" },
+    "banner": { "src": "/static/logo.png", "label": "双倍积分" },
+    "status": "upcoming",
+    "startAt": "2026-12-25 00:00",
+    "endAt": "2026-12-27 23:59",
+    "tags": [{ "id": "t-new", "name": "即将开始", "tone": "new" }],
+    "highlights": ["周末三天积分翻倍", "积分可兑换代肝时长", "新老用户同享"],
+    "playIds": ["play-002"],
+    "content": [
+      "活动期间所有已完成订单按双倍积分计入账户。",
+      "积分兑换比例与可兑换内容以权益规则页为准。"
+    ],
+    "rewards": [
+      { "id": "aw-1", "level": "任意订单", "condition": "活动期内完成服务", "reward": "双倍积分", "stock": 999 }
+    ],
+    "rules": [
+      { "id": "ar-1", "title": "积分发放", "desc": "服务完成后 12 小时内到账。" },
+      { "id": "ar-2", "title": "退款处理", "desc": "退款订单不计积分，已发放积分将扣回。" }
+    ],
+    "joinGuide": ["活动开始后正常下单", "服务完成", "积分自动翻倍发放"],
+    "serviceTip": "活动开始前可先预约时间，避免排队。"
+  },
+  {
+    "id": "act-003",
+    "gameId": "g-df",
+    "title": "老客回归礼",
+    "subtitle": "回归用户专享 20 元无门槛券",
+    "cover": { "src": "/static/logo.png", "label": "回归礼", "alt": "回归礼" },
+    "banner": { "src": "/static/logo.png", "label": "回归礼" },
+    "status": "ended",
+    "startAt": "2026-11-01 00:00",
+    "endAt": "2026-11-30 23:59",
+    "tags": [{ "id": "t-gold", "name": "已结束", "tone": "gold" }],
+    "highlights": ["回归专享券", "可与活动返现叠加"],
+    "playIds": [],
+    "content": ["活动已结束，内容仅用于展示历史活动样式。"],
+    "rewards": [
+      { "id": "aw-1", "level": "回归用户", "condition": "30 天未下单", "reward": "20 元无门槛券", "stock": 0 }
+    ],
+    "rules": [{ "id": "ar-1", "title": "活动状态", "desc": "活动已结束，不再接受参与。" }],
+    "joinGuide": ["活动已结束"],
+    "serviceTip": "如需类似优惠可咨询客服。"
+  },
+  {
+    "id": "act-004",
+    "gameId": "g-df",
+    "title": "深夜代肝特惠",
+    "subtitle": "23 点后下单立减 10 元",
+    "cover": { "src": "/static/logo.png", "label": "深夜特惠", "alt": "深夜特惠" },
+    "banner": { "src": "/static/logo.png", "label": "深夜特惠" },
+    "status": "ongoing",
+    "startAt": "2026-12-10 00:00",
+    "endAt": "2027-01-10 23:59",
+    "tags": [
+      { "id": "t-night", "name": "夜间档", "tone": "default" },
+      { "id": "t-hot", "name": "热门", "tone": "hot" }
+    ],
+    "highlights": ["23:00 后下单立减", "夜间打手优先接单", "支持指定段位目标"],
+    "playIds": ["play-003"],
+    "content": [
+      "每日 23:00 至次日 02:00 下单的用户可享立减优惠。",
+      "每单仅可使用一次优惠，与其他满减券不叠加。"
+    ],
+    "rewards": [
+      { "id": "aw-1", "level": "夜间下单", "condition": "23:00 - 02:00 下单", "reward": "立减 10 元", "stock": 500 }
+    ],
+    "rules": [
+      { "id": "ar-1", "title": "时间判定", "desc": "以下单时间为准，改期不影响优惠。" },
+      { "id": "ar-2", "title": "叠加规则", "desc": "不可与满减券叠加使用。" }
+    ],
+    "joinGuide": ["23 点后选择代肝服务", "生成订单草稿并备注「深夜特惠」", "客服确认后立减"],
+    "serviceTip": "夜间档打手数量有限，建议提前预约。"
+  }
+]

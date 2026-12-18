@@ -1,0 +1,44 @@
+{
+  "types": [
+    { "id": "pt-ent", "name": "娱乐", "level": 1 },
+    { "id": "pt-tech", "name": "技术", "level": 2 },
+    { "id": "pt-gold", "name": "金牌", "level": 3 },
+    { "id": "pt-devil", "name": "魔王", "level": 4 }
+  ],
+  "list": [
+    {
+      "id": "pl-haji",
+      "name": "哈吉鼠",
+      "avatar": { "src": "/static/logo.png", "label": "哈吉鼠头像", "alt": "哈吉鼠头像" },
+      "intro": "店主本人，魔王级撤离手，擅长逆风局判断与路线规划。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-devil",
+      "typeName": "魔王",
+      "tags": [
+        { "id": "t-safe", "name": "纯手打", "tone": "cyan" },
+        { "id": "t-video", "name": "录屏可查", "tone": "cyan" }
+      ],
+      "price": { "amount": 888, "unit": "小时" },
+      "rating": 5,
+      "orders": 1723,
+      "status": "online",
+      "gallery": [
+        { "src": "/static/logo.png", "label": "哈吉鼠展示图" },
+        { "src": "/static/logo.png", "label": "战绩截图" }
+      ],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["突击", "侦察"] }
+      ],
+      "skills": ["撤离路线规划", "物资取舍", "逆风翻盘"],
+      "schedules": [
+        { "label": "工作日", "value": "19:00 - 次日 01:00" },
+        { "label": "周末", "value": "全天可约" }
+      ],
+      "promises": ["纯手打", "准时开局", "未达标补单"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "路线讲得很清楚，撤离成功率明显提高。", "date": "2026-12-10" },
+        { "id": "rv-2", "user": "匿***", "score": 5, "content": "进度同步及时，沟通顺畅。", "date": "2026-11-28" }
+      ]
+    }
+  ]
+}

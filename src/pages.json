@@ -1,0 +1,57 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": { "navigationBarTitleText": "首页" }
+    },
+    {
+      "path": "pages/product/list",
+      "style": { "navigationBarTitleText": "服务菜单" }
+    },
+    {
+      "path": "pages/product/detail",
+      "style": { "navigationBarTitleText": "服务详情" }
+    },
+    {
+      "path": "pages/player/list",
+      "style": { "navigationBarTitleText": "陪玩" }
+    },
+    {
+      "path": "pages/player/detail",
+      "style": { "navigationBarTitleText": "陪玩详情" }
+    },
+    {
+      "path": "pages/activity/list",
+      "style": { "navigationBarTitleText": "活动" }
+    },
+    {
+      "path": "pages/activity/detail",
+      "style": { "navigationBarTitleText": "活动详情" }
+    },
+    {
+      "path": "pages/rights/rights",
+      "style": { "navigationBarTitleText": "权益规则" }
+    },
+    {
+      "path": "pages/me/me",
+      "style": { "navigationBarTitleText": "我的" }
+    },
+    {
+      "path": "pages/service/service",
+      "style": { "navigationBarTitleText": "联系客服" }
+    },
+    {
+      "path": "pages/order/draft",
+      "style": { "navigationBarTitleText": "订单草稿" }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "哈吉鼠代肝",
+    "backgroundColor": "#eef1f7",
+    "backgroundColorTop": "#eef1f7",
+    "backgroundColorBottom": "#eef1f7",
+    "backgroundTextStyle": "dark"
+  }
+}

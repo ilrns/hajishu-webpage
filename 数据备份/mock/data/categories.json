@@ -1,0 +1,5 @@
+[
+  { "id": "cat-fun", "name": "趣味单", "desc": "花式玩法，完成才结单", "order": 1 },
+  { "id": "cat-base", "name": "基础护航", "desc": "按局 / 按小时，稳定撤离", "order": 2 },
+  { "id": "cat-play", "name": "陪玩带练", "desc": "开黑陪玩 / 新手教学", "order": 3 }
+]

@@ -1,0 +1,75 @@
+{
+  "name": "哈吉鼠代肝",
+  "appid": "",
+  "description": "电竞陪玩 / 护航服务展示",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": true,
+      "autoclose": true,
+      "delay": 0
+    },
+    "modules": {},
+    "distribute": {
+      "android": {
+        "permissions": []
+      },
+      "ios": {},
+      "sdkConfigs": {}
+    }
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "lazyCodeLoading": "requiredComponents"
+  },
+  "mp-alipay": {
+    "appid": "",
+    "usingComponents": true,
+    "component2": true,
+    "enableAppxNg": true,
+    "componentPlaceholder": {}
+  },
+  "mp-toutiao": {
+    "appid": "",
+    "usingComponents": true,
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    }
+  },
+  "mp-kuaishou": {
+    "appid": "",
+    "usingComponents": true,
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    }
+  },
+  "h5": {
+    "title": "哈吉鼠代肝",
+    "router": {
+      "mode": "hash",
+      "base": "/"
+    },
+    "rpxCalcMaxDeviceWidth": 960,
+    "rpxCalcBaseDeviceWidth": 375,
+    "rpxCalcIncludeWidth": 750
+  },
+  "vueVersion": "3"
+}

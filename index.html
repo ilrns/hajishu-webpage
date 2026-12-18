@@ -1,81 +1,34 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>哈吉鼠代肝 · 三角洲行动</title>
-<meta name="description" content="哈吉鼠代肝｜三角洲行动专业代肝，承接部门任务、33赛季任务、跑刀养号、巅峰段位、收集者代收集。纯手工操作，扫码登录不用密码，明码标价，抖音私信约单。">
-<meta name="keywords" content="三角洲行动代肝,三角洲行动代练,哈吉鼠代肝,三角洲代肝,三角洲跑刀,跑刀代肝,部门任务代肝,33赛季任务代肝,赛季任务代清,三角洲养号,养号代肝,巅峰段位代打,定级赛代打,收集者代肝,手工代肝,代肝不封号">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<div class="bg">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
-  <span class="star" style="top:12%;left:18%"></span>
-  <span class="star" style="top:22%;left:78%;animation-delay:.6s"></span>
-  <span class="star" style="top:40%;left:90%;animation-delay:1.2s"></span>
-  <span class="star" style="top:68%;left:12%;animation-delay:1.8s"></span>
-  <span class="star" style="top:80%;left:64%;animation-delay:2.4s"></span>
-  <span class="star" style="top:30%;left:45%;animation-delay:3s"></span>
-  <span class="dot" style="top:0;left:12%">🌸</span>
-  <span class="dot" style="top:0;left:34%;animation-delay:-3s">🌸</span>
-  <span class="dot" style="top:0;left:62%;animation-delay:-6s">🌸</span>
-  <span class="dot" style="top:0;left:85%;animation-delay:-1.5s">🌸</span>
-</div>
-
-<!-- ===== 顶部菜单（公共，统一在 common.js 中维护） ===== -->
-<header id="site-nav"></header>
-<script src="common.js"></script>
-
-<!-- ===== 个人简介 ===== -->
-<main class="page">
-  <div class="hero">
-    <div class="seal fade">DELTA FORCE · 三角洲行动</div>
-
-    <div class="avatar-wrap fade" style="animation-delay:.15s">
-      <div class="avatar-ring">
-        <img src="./tx.jpeg" alt="哈吉鼠代肝头像">
-      </div>
-    </div>
-
-    <div class="name fade" style="animation-delay:.25s">
-      <span class="l1">哈吉鼠</span>
-      <span class="l2">代肝</span>
-    </div>
-
-    <div class="role fade">三角洲行动 · <b>专业代肝 / 跑刀</b></div>
-    <p class="slogan fade">部门任务 · 33赛季任务 · 跑刀养号 · 巅峰段位 · 收集者<br>专心肝，安全靠谱，省时间。</p>
-
-    <div class="tags fade">
-      <span class="tag">部门任务</span>
-      <span class="tag">33赛季任务</span>
-      <span class="tag">跑刀养号</span>
-      <span class="tag">巅峰段位</span>
-    </div>
-
-    <a class="cta fade" href="https://www.douyin.com/user/MS4wLjABAAAAERfaNl_SHQVWE7IQlpRinvTbTKR7YDsxXZYia14lWQg" target="_blank" rel="noopener">抖音关注 · 约单咨询</a>
-  </div>
-
-  <div class="quick">
-    <a href="price.html">
-      <strong>价格表</strong>
-      <span>各部门任务、赛季任务、跑刀、养号、段位，明码标价，支持分段结算。</span>
-      <em>查看报价 →</em>
-    </a>
-    <a href="faq.html">
-      <strong>常见问题</strong>
-      <span>安不安全、要不要给密码、多久打完、怎么付款，先看这里再下单。</span>
-      <em>先去了解 →</em>
-    </a>
-  </div>
-</main>
-
-<!-- ===== 页脚（公共，统一在 common.js 中维护） ===== -->
-<footer id="site-foot"></footer>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>哈吉鼠代肝 - 三角洲行动代肝服务</title>
+    <link rel="icon" href="/static/logo.png" />
+    <link rel="apple-touch-icon" href="/static/logo.png" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #05060f;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+    <script>
+      var coverSupport =
+        'CSS' in window &&
+        typeof CSS.supports === 'function' &&
+        (CSS.supports('top: env(a)') || CSS.supports('top: constant(a)'))
+      document.write(
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no' +
+          (coverSupport ? ', viewport-fit=cover' : '') +
+          '" />'
+      )
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

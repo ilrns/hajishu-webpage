@@ -1,0 +1,199 @@
+{
+  "site": {
+    "name": "哈吉鼠代肝",
+    "slogan": "三角洲行动 · 专业代肝",
+    "description": "专注《三角洲行动》的代肝服务：段位代打、任务代肝、物资收集与陪玩带练，纯手打、可录屏、有保障。",
+    "announcement": "新赛季代肝上线 · 纯手打录屏可查 · 未达标包赔",
+    "announcements": [
+      { "id": "notice-1", "text": "新赛季代肝上线 · 纯手打录屏可查", "visible": true, "order": 10 },
+      { "id": "notice-2", "text": "未达标按规则包赔，售后 24 小时内响应", "visible": true, "order": 20 },
+      { "id": "notice-3", "text": "预存福利进行中，档位越高赠送越多", "visible": true, "order": 30 }
+    ],
+    "logo": {
+      "text": "哈吉鼠代肝",
+      "subText": "DELTA FORCE BOOST",
+      "image": { "src": "/static/logo.png", "label": "哈吉鼠代肝", "alt": "哈吉鼠代肝 Logo" }
+    }
+  },
+  "seo": {
+    "title": "哈吉鼠代肝 - 三角洲行动代肝服务",
+    "keywords": ["三角洲行动代肝", "哈吉鼠代肝", "烽火地带代打", "段位代肝", "任务代肝", "物资代肝"],
+    "description": "哈吉鼠代肝专注《三角洲行动》代肝服务，段位代打、任务代肝、物资收集与陪玩带练，纯手打、录屏可查。"
+  },
+  "nav": [
+    { "id": "nav-home", "title": "首页", "path": "/pages/index/index" },
+    { "id": "nav-product", "title": "代肝服务", "path": "/pages/product/list", "badge": "热" },
+    { "id": "nav-player", "title": "打手团队", "path": "/pages/player/list" },
+    { "id": "nav-activity", "title": "活动中心", "path": "/pages/activity/list" },
+    { "id": "nav-me", "title": "我的", "path": "/pages/me/me" }
+  ],
+  "dock": [
+    { "id": "dock-home", "title": "首页", "path": "/pages/index/index" },
+    { "id": "dock-menu", "title": "项目", "path": "/pages/product/list" },
+    { "id": "dock-players", "title": "陪玩", "path": "/pages/player/list" },
+    { "id": "dock-events", "title": "活动", "path": "/pages/activity/list" },
+    { "id": "dock-me", "title": "我的", "path": "/pages/me/me" }
+  ],
+  "vip": {
+    "title": "预存福利",
+    "desc": "预存送余额，档位越高福利越多",
+    "link": "/pages/rights/rights",
+    "tiers": [
+      { "level": "VIP1", "amount": 20, "bonus": "送 20R" },
+      { "level": "VIP2", "amount": 52, "bonus": "送 52R" },
+      { "level": "VIP3", "amount": 88, "bonus": "送 88R" },
+      { "level": "VIP4", "amount": 128, "bonus": "送 128R" },
+      { "level": "VIP5", "amount": 258, "bonus": "送 258R" },
+      { "level": "VIP6", "amount": 388, "bonus": "送 388R" }
+    ]
+  },
+  "hero": {
+    "autoplay": true,
+    "interval": 4500,
+    "slides": [
+      {
+        "id": "hero-1",
+        "tags": ["三角洲行动", "代肝 · 陪玩"],
+        "title": "稳稳的，也很能打",
+        "desc": "多款热门游戏代肝与陪玩，纯手打，保底有标准。",
+        "actions": [
+          { "text": "开始点单", "path": "/pages/product/list", "type": "primary" },
+          { "text": "联系客服", "path": "/pages/service/service" }
+        ],
+        "status": "营业中 · 02:00 下班",
+        "visible": true,
+        "order": 10
+      },
+      {
+        "id": "hero-2",
+        "tags": ["新赛季", "段位冲刺"],
+        "title": "段位冲刺，按天交付",
+        "desc": "纯手打可录屏，进度每天同步，未达标按规则包赔。",
+        "actions": [
+          { "text": "看看项目", "path": "/pages/product/list", "type": "primary" },
+          { "text": "了解权益", "path": "/pages/rights/rights" }
+        ],
+        "status": "当前档期充足 · 可预约",
+        "visible": true,
+        "order": 20
+      },
+      {
+        "id": "hero-3",
+        "tags": ["陪玩", "带练"],
+        "title": "开黑带练，按小时算",
+        "desc": "专业打手陪玩带练，实时语音沟通，想学就教。",
+        "actions": [
+          { "text": "挑打手", "path": "/pages/player/list", "type": "primary" },
+          { "text": "查看活动", "path": "/pages/activity/list" }
+        ],
+        "status": "在线打手 8 位 · 随叫随到",
+        "visible": true,
+        "order": 30
+      }
+    ]
+  },
+  "entryPopup": {
+    "enabled": true,
+    "key": "2026-1-ts2",
+    "showOnce": true,
+    "closable": true,
+    "title": "当前网站信息正在调整",
+    "desc": "网站中内容和信息仅供参考，具体请咨询客服。",
+    "highlights": [],
+    "primaryAction": { "text": "联系客服", "path": "/pages/service/service", "type": "primary" },
+    "secondaryText": "先随便逛逛"
+  },
+  "homeSections": [
+    { "id": "notice", "title": "顶部公告", "visible": true, "order": 10 },
+    { "id": "hero", "title": "主视觉", "visible": true, "order": 20 },
+    { "id": "today", "title": "今日推荐", "visible": true, "order": 30 },
+    { "id": "vip", "title": "预存福利", "visible": false, "order": 40 },
+    { "id": "hot", "title": "热门推荐", "visible": true, "order": 21 },
+    { "id": "rights", "title": "板板权益", "visible": true, "order": 60 },
+    { "id": "activities", "title": "最新活动", "visible": true, "order": 70 },
+    { "id": "players", "title": "陪玩团", "visible": true, "order": 80 },
+    { "id": "foot", "title": "底部说明", "visible": true, "order": 90 }
+  ],
+  "banners": [
+    {
+      "id": "banner-1",
+      "title": "三角洲行动 · 专业代肝",
+      "subtitle": "段位 / 任务 / 物资全包，纯手打可录屏",
+      "description": "哈吉鼠代肝专注三角洲行动，服务过程可查。",
+      "image": { "src": "/static/logo.png", "label": "三角洲行动代肝", "alt": "三角洲行动代肝" },
+      "tags": ["纯手打", "录屏可查"],
+      "action": { "type": "page", "target": "/pages/product/list" }
+    },
+    {
+      "id": "banner-2",
+      "title": "烽火地带 · 段位代打",
+      "subtitle": "段位区间自选，未达标按约定补单",
+      "description": "按当前段位与目标段位核价，进度每日同步。",
+      "image": { "src": "", "label": "烽火地带段位代打" },
+      "tags": ["包赔保障", "极速完成"],
+      "action": { "type": "page", "target": "/pages/product/list" }
+    },
+    {
+      "id": "banner-3",
+      "title": "赛季通行证 · 极速代肝",
+      "subtitle": "周常任务、赛季等级一站式完成",
+      "description": "适合没时间刷任务的玩家，按等级打包计价。",
+      "image": { "src": "", "label": "赛季通行证代肝" },
+      "tags": ["限时特价", "优先排队"],
+      "action": { "type": "page", "target": "/pages/product/list" }
+    }
+  ],
+  "customerService": {
+    "title": "联系哈吉鼠代肝客服",
+    "desc": "下单、改期、售后与投诉均可联系客服，工作时间外留言会顺延处理。",
+    "notice": "请勿向任何人提供账号密码、支付密码与短信验证码；平台不会以任何理由索要以上信息。",
+    "workTime": "随时联系",
+    "wechatId": "",
+    "qq": "",
+    "phone": "",
+    "qr": { "src": "", "label": "客服二维码", "alt": "客服二维码" },
+    "channels": [
+      {
+        "id": "ch-wechat",
+        "name": "微信客服",
+        "type": "wechat",
+        "value": "",
+        "desc": "添加后发送订单草稿，客服优先安排",
+        "workTime": "随时联系"
+      },
+      {
+        "id": "ch-qr",
+        "name": "客服二维码",
+        "type": "qrcode",
+        "value": "",
+        "desc": "扫码添加，支持图片预览与长按保存",
+        "qr": { "src": "", "label": "客服二维码", "alt": "客服二维码" }
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 哈吉鼠代肝 · 保留所有权利",
+    "icp": "",
+    "disclaimer": "本站提供的代肝、护航与陪玩服务均为人工代练，请合理安排游戏时间，未成年人请在监护人陪同下使用。",
+    "links": [
+      { "id": "footer-rights", "title": "权益规则", "path": "/pages/rights/rights" },
+      { "id": "footer-service", "title": "联系客服", "path": "/pages/service/service" }
+    ]
+  },
+  "games": [
+    {
+      "id": "g-df",
+      "name": "三角洲行动",
+      "shortName": "三角洲",
+      "desc": "战术射击 / 撤离玩法",
+      "icon": { "src": "/static/logo.png", "label": "三角洲行动" }
+    },
+    {
+      "id": "g-valorant",
+      "name": "无畏契约",
+      "shortName": "无畏契约",
+      "desc": "FPS 战术射击",
+      "icon": { "src": "/static/logo.png", "label": "无畏契约" }
+    }
+  ]
+}

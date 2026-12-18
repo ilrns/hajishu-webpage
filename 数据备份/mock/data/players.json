@@ -1,0 +1,199 @@
+{
+  "types": [
+    { "id": "pt-ent", "name": "娱乐", "level": 1 },
+    { "id": "pt-tech", "name": "技术", "level": 2 },
+    { "id": "pt-gold", "name": "金牌", "level": 3 },
+    { "id": "pt-devil", "name": "魔王", "level": 4 }
+  ],
+  "list": [
+    {
+      "id": "pl-haji",
+      "name": "哈吉鼠",
+      "avatar": { "src": "/static/logo.png", "label": "哈吉鼠头像", "alt": "哈吉鼠头像" },
+      "intro": "店主本人，魔王级撤离手，擅长逆风局判断与路线规划。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-devil",
+      "typeName": "魔王",
+      "tags": [
+        { "id": "t-safe", "name": "纯手打", "tone": "cyan" },
+        { "id": "t-video", "name": "录屏可查", "tone": "cyan" }
+      ],
+      "price": { "amount": 118, "unit": "小时" },
+      "rating": 5,
+      "orders": 1723,
+      "status": "online",
+      "gender": "male",
+      "voice": "沉稳青年音",
+      "gallery": [
+        { "src": "/static/logo.png", "label": "哈吉鼠展示图" },
+        { "src": "/static/logo.png", "label": "战绩截图" }
+      ],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["突击", "侦察"] }
+      ],
+      "skills": ["撤离路线规划", "物资取舍", "逆风翻盘"],
+      "schedules": [
+        { "label": "工作日", "value": "19:00 - 次日 01:00" },
+        { "label": "周末", "value": "全天可约" }
+      ],
+      "promises": ["纯手打", "准时开局", "未达标补单"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "路线讲得很清楚，撤离成功率明显提高。", "date": "2026-12-10" },
+        { "id": "rv-2", "user": "匿***", "score": 5, "content": "进度同步及时，沟通顺畅。", "date": "2026-11-28" }
+      ],
+      "contact": { "id": "ch-player-haji", "name": "哈吉鼠微信", "type": "wechat", "value": "hajishu_service", "desc": "仅用于服务沟通" }
+    },
+    {
+      "id": "pl-yexiao",
+      "name": "夜枭",
+      "avatar": { "src": "/static/logo.png", "label": "夜枭头像", "alt": "夜枭头像" },
+      "intro": "金牌打手，专攻大战场节奏，载具与转点调度一把抓。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-gold",
+      "typeName": "金牌",
+      "tags": [
+        { "id": "t-fast", "name": "极速完成", "tone": "cyan" },
+        { "id": "t-comp", "name": "包赔保障", "tone": "gold" }
+      ],
+      "price": { "amount": 92, "unit": "小时" },
+      "rating": 4.9,
+      "orders": 1104,
+      "status": "online",
+      "gender": "male",
+      "voice": "低音炮",
+      "gallery": [{ "src": "/static/logo.png", "label": "夜枭展示图" }],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["载具", "支援"] }
+      ],
+      "skills": ["载具运用", "团队转点", "火力压制"],
+      "schedules": [{ "label": "每日", "value": "20:00 - 次日 02:00" }],
+      "promises": ["胜率保障", "全程语音"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "大战场节奏带得很好。", "date": "2026-12-02" },
+        { "id": "rv-2", "user": "匿***", "score": 4, "content": "开局稍慢几分钟，但整体很稳。", "date": "2026-11-19" }
+      ],
+      "contact": { "id": "ch-player-yexiao", "name": "夜枭微信", "type": "wechat", "value": "hajishu_service", "desc": "仅用于服务沟通" }
+    },
+    {
+      "id": "pl-anli",
+      "name": "阿狸",
+      "avatar": { "src": "/static/logo.png", "label": "阿狸头像", "alt": "阿狸头像" },
+      "intro": "技术型陪玩，节奏稳、心态好，新手起步和任务规划都能带。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-tech",
+      "typeName": "技术",
+      "tags": [
+        { "id": "t-safe", "name": "纯手打", "tone": "cyan" },
+        { "id": "t-new", "name": "耐心教学", "tone": "new" }
+      ],
+      "price": { "amount": 58, "unit": "小时" },
+      "rating": 4.9,
+      "orders": 836,
+      "status": "online",
+      "gender": "female",
+      "voice": "温柔少女音",
+      "gallery": [{ "src": "/static/logo.png", "label": "阿狸展示图" }],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["侦察", "支援"] }
+      ],
+      "skills": ["新手教学", "任务规划", "情绪陪伴"],
+      "schedules": [{ "label": "每日", "value": "14:00 - 23:00" }],
+      "promises": ["可试听", "耐心讲解"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "新手也能听懂，态度很好。", "date": "2026-12-06" }
+      ],
+      "contact": { "id": "ch-player-anli", "name": "阿狸微信", "type": "wechat", "value": "hajishu_service", "desc": "仅用于服务沟通" }
+    },
+    {
+      "id": "pl-laok",
+      "name": "老K",
+      "avatar": { "src": "/static/logo.png", "label": "老K头像", "alt": "老K头像" },
+      "intro": "魔王级夜场主力，高难地图摸金与撤离决策几乎不翻车。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-devil",
+      "typeName": "魔王",
+      "tags": [
+        { "id": "t-video", "name": "录屏可查", "tone": "cyan" },
+        { "id": "t-comp", "name": "包赔保障", "tone": "gold" }
+      ],
+      "price": { "amount": 128, "unit": "小时" },
+      "rating": 4.8,
+      "orders": 915,
+      "status": "busy",
+      "gender": "male",
+      "voice": "沉稳低音",
+      "gallery": [{ "src": "/static/logo.png", "label": "老K展示图" }],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["突击", "狙击"] }
+      ],
+      "skills": ["高难地图", "撤离决策", "逆风运营"],
+      "schedules": [{ "label": "每日", "value": "21:00 - 次日 03:00" }],
+      "promises": ["录屏留存", "掉段包赔"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "高难图也能稳撤离。", "date": "2026-11-30" },
+        { "id": "rv-2", "user": "匿***", "score": 4, "content": "价格偏高，但效率确实值。", "date": "2026-11-12" }
+      ],
+      "contact": { "id": "ch-player-laok", "name": "老K微信", "type": "wechat", "value": "hajishu_service", "desc": "仅用于服务沟通" }
+    },
+    {
+      "id": "pl-xiaoman",
+      "name": "小满",
+      "avatar": { "src": "/static/logo.png", "label": "小满头像", "alt": "小满头像" },
+      "intro": "技术型效率选手，周常与通行证冲刺基本当天交付。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-tech",
+      "typeName": "技术",
+      "tags": [
+        { "id": "t-fast", "name": "极速完成", "tone": "cyan" },
+        { "id": "t-deal", "name": "限时特价", "tone": "hot" }
+      ],
+      "price": { "amount": 45, "unit": "小时" },
+      "rating": 4.8,
+      "orders": 512,
+      "status": "online",
+      "gender": "unknown",
+      "voice": "清爽青年音",
+      "gallery": [{ "src": "/static/logo.png", "label": "小满展示图" }],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["支援"] }
+      ],
+      "skills": ["任务速刷", "通行证冲刺"],
+      "schedules": [{ "label": "每日", "value": "18:00 - 24:00" }],
+      "promises": ["当日完成", "可换人"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "任务清得很干净，效率高。", "date": "2026-12-08" }
+      ],
+      "contact": { "id": "ch-player-xiaoman", "name": "小满微信", "type": "wechat", "value": "hajishu_service", "desc": "仅用于服务沟通" }
+    },
+    {
+      "id": "pl-baitao",
+      "name": "白桃",
+      "avatar": { "src": "/static/logo.png", "label": "白桃头像", "alt": "白桃头像" },
+      "intro": "娱乐陪玩为主，聊天控场不冷场，输赢都能玩得开心。",
+      "gameIds": ["g-df"],
+      "typeId": "pt-ent",
+      "typeName": "娱乐",
+      "tags": [
+        { "id": "t-priority", "name": "优先排队", "tone": "default" },
+        { "id": "t-safe", "name": "纯手打", "tone": "cyan" }
+      ],
+      "price": { "amount": 36, "unit": "小时" },
+      "rating": 4.9,
+      "orders": 2674,
+      "status": "offline",
+      "gender": "female",
+      "voice": "清甜少女音",
+      "gallery": [{ "src": "/static/logo.png", "label": "白桃展示图" }],
+      "games": [
+        { "gameId": "g-df", "gameName": "三角洲行动", "positions": ["支援"] }
+      ],
+      "skills": ["聊天陪伴", "轻松开黑"],
+      "schedules": [{ "label": "每日", "value": "21:00 - 次日 02:00" }],
+      "promises": ["可试听", "不冷场"],
+      "reviews": [
+        { "id": "rv-1", "user": "匿***", "score": 5, "content": "聊天很舒服，时间过得很快。", "date": "2026-12-09" }
+      ],
+      "contact": { "id": "ch-player-baitao", "name": "白桃微信", "type": "wechat", "value": "hajishu_service", "desc": "仅用于服务沟通" }
+    }
+  ]
+}

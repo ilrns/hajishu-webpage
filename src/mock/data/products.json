@@ -1,0 +1,45 @@
+[
+  {
+    "id": "p-df-006",
+    "title": "哈吉鼠联名",
+    "subtitle": "联名趣味单，限量开放",
+    "desc": "联名限定玩法，限量开放，具体内容以客服确认为准。",
+    "categoryId": "cat-fun",
+    "gameId": "g-df",
+    "platform": "mobile",
+    "serviceType": "联名",
+    "priceFrom": false,
+    "guaranteeAmount": "5888W",
+    "tags": [{ "id": "t-deal", "name": "限量", "tone": "hot" }],
+    "cover": { "src": "/static/logo.png", "label": "联名趣味单", "alt": "哈吉鼠联名" },
+    "price": { "amount": 888, "unit": "单" },
+    "originalPrice": { "amount": 888, "unit": "单" },
+    "sales": 42,
+    "rating": 5,
+    "guarantee": "保底 5888W",
+    "status": "on",
+    "gallery": [{ "src": "/static/logo.png", "label": "联名展示图" }],
+    "intro": "联名限定服务，档期与内容由客服一对一确认，售完即止。",
+    "highlights": ["限量开放", "一对一确认内容", "含联名头像框"],
+    "specs": [
+      {
+        "id": "spec-time",
+        "name": "档期",
+        "required": true,
+        "options": [
+          { "id": "opt-t1", "name": "常规档期", "priceDelta": 0 },
+          { "id": "opt-t2", "name": "指定档期", "priceDelta": 0 }
+        ]
+      }
+    ],
+    "guarantees": [
+      { "id": "g-1", "name": "限量保障", "desc": "档期确认后不可转让" }
+    ],
+    "rules": [{ "id": "r-1", "title": "服务说明", "desc": "联名内容以客服最终确认为准。" }],
+    "faq": [{ "id": "f-1", "question": "还会补货吗？", "answer": "视档期安排，可关注活动页通知。" }],
+    "minQty": 1,
+    "maxQty": 2,
+    "bookingRequired": true,
+    "defaultSpecIds": ["opt-t1"]
+  }
+]

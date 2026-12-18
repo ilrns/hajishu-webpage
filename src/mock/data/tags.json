@@ -1,0 +1,10 @@
+[
+  { "id": "t-hot", "name": "热门", "tone": "hot" },
+  { "id": "t-new", "name": "新上架", "tone": "new" },
+  { "id": "t-safe", "name": "纯手打", "tone": "cyan" },
+  { "id": "t-video", "name": "录屏可查", "tone": "cyan" },
+  { "id": "t-comp", "name": "包赔保障", "tone": "gold" },
+  { "id": "t-fast", "name": "极速完成", "tone": "cyan" },
+  { "id": "t-priority", "name": "优先排队", "tone": "default" },
+  { "id": "t-deal", "name": "限时特价", "tone": "hot" }
+]

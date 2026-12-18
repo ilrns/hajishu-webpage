@@ -1,0 +1,5 @@
+[
+  { "id": "cat-fun", "name": "趣味单", "order": 1 },
+  { "id": "cat-base", "name": "基础护航", "order": 2 },
+  { "id": "cat-play", "name": "陪玩带练", "order": 3 }
+]

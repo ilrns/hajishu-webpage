@@ -1,0 +1,59 @@
+/* uni.scss：全局 SCSS 变量与混入（会自动注入到每个组件样式，禁止写具体选择器样式） */
+
+/* 色彩 */
+$c-primary: #0a6cff;
+$c-cyan: #12b0d4;
+$c-magenta: #e8008f;
+$c-gold: #b45309;
+$c-success: #12b981;
+$c-danger: #e11d48;
+$c-text: #16202e;
+$c-text-secondary: #4f5b6b;
+$c-text-muted: #7c8796;
+
+/* 尺寸 */
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 22px;
+$radius-pill: 999px;
+
+$page-max-width: 1180px;
+$gap-sm: 8px;
+$gap-md: 14px;
+$gap-lg: 22px;
+
+/* 玻璃拟态卡片 */
+@mixin glass($bg: #ffffff, $blur: 18px) {
+  background: $bg;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow: 0 12px 34px rgba(18, 40, 75, 0.08);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+/* 霓虹描边高光 */
+@mixin neon-stroke($color: rgba(10, 108, 255, 0.55)) {
+  box-shadow: 0 0 0 1px $color, 0 12px 34px rgba(18, 40, 75, 0.09);
+}
+
+/* 单行 / 多行省略 */
+@mixin ellipsis($line: 1) {
+  @if $line == 1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: $line;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* 价格文字 */
+@mixin price-text($size: 20px) {
+  color: $c-gold;
+  font-size: $size;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

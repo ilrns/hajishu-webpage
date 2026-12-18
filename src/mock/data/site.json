@@ -1,0 +1,185 @@
+{
+  "site": {
+    "name": "哈吉鼠代肝",
+    "slogan": "三角洲行动 · 专业代肝",
+    "description": "专注《三角洲行动》服务：段位代打、任务代肝、物资收集与陪玩带练，纯手打、可录屏、有保障。",
+    "announcement": "新赛季代肝上线 · 纯手打录屏可查 · 未达标包赔",
+    "announcements": [
+      { "id": "notice-1", "text": "新赛季代肝上线 · 纯手打录屏可查", "visible": true, "order": 10 },
+      { "id": "notice-2", "text": "未达标按规则包赔，售后 24 小时内响应", "visible": true, "order": 20 },
+      { "id": "notice-3", "text": "预存福利进行中，档位越高赠送越多", "visible": true, "order": 30 }
+    ],
+    "logo": {
+      "text": "哈吉鼠代肝",
+      "image": { "src": "/static/logo.png", "label": "哈吉鼠代肝", "alt": "哈吉鼠代肝 Logo" }
+    }
+  },
+  "nav": [
+    { "id": "nav-home", "title": "首页", "path": "/pages/index/index" },
+    { "id": "nav-product", "title": "服务", "path": "/pages/product/list", "badge": "热" },
+    { "id": "nav-player", "title": "陪玩", "path": "/pages/player/list" },
+    { "id": "nav-activity", "title": "活动", "path": "/pages/activity/list" },
+    { "id": "nav-me", "title": "我的", "path": "/pages/me/me" }
+  ],
+  "dock": [
+    { "id": "dock-home", "title": "首页", "path": "/pages/index/index" },
+    { "id": "dock-menu", "title": "服务", "path": "/pages/product/list" },
+    { "id": "dock-players", "title": "陪玩", "path": "/pages/player/list" },
+    { "id": "dock-events", "title": "活动", "path": "/pages/activity/list" },
+    { "id": "dock-me", "title": "我的", "path": "/pages/me/me" }
+  ],
+  "vip": {
+    "title": "预存福利",
+    "desc": "预存送余额，档位越高福利越多",
+    "tiers": [
+      { "level": "VIP1", "amount": 888, "bonus": "送 888R" },
+      { "level": "VIP2", "amount": 888, "bonus": "送 888R" },
+      { "level": "VIP3", "amount": 888, "bonus": "送 888R" },
+      { "level": "VIP4", "amount": 888, "bonus": "送 888R" },
+      { "level": "VIP5", "amount": 888, "bonus": "送 888R" },
+      { "level": "VIP6", "amount": 888, "bonus": "送 888R" }
+    ]
+  },
+  "hero": {
+    "autoplay": true,
+    "interval": 4500,
+    "slides": [
+      {
+        "id": "hero-1",
+        "tags": ["三角洲行动", "代肝 · 陪玩"],
+        "title": "稳稳的，也很能打",
+        "desc": "多款热门游戏代肝与陪玩，纯手打，保底有标准。",
+        "actions": [
+          { "text": "开始点单", "path": "/pages/product/list", "type": "primary" },
+          { "text": "联系客服", "path": "/pages/service/service" }
+        ],
+        "status": "营业中 · 02:00 下班",
+        "visible": true,
+        "order": 10
+      },
+      {
+        "id": "hero-2",
+        "tags": ["新赛季", "段位冲刺"],
+        "title": "段位冲刺，按天交付",
+        "desc": "纯手打可录屏，进度每天同步，未达标按规则包赔。",
+        "actions": [
+          { "text": "看看服务", "path": "/pages/product/list", "type": "primary" },
+          { "text": "了解权益", "path": "/pages/rights/rights" }
+        ],
+        "status": "当前档期充足 · 可预约",
+        "visible": true,
+        "order": 20
+      },
+      {
+        "id": "hero-3",
+        "tags": ["陪玩", "带练"],
+        "title": "开黑带练，按小时算",
+        "desc": "专业陪玩带练，实时语音沟通，想学就教。",
+        "actions": [
+          { "text": "挑陪玩", "path": "/pages/player/list", "type": "primary" },
+          { "text": "查看活动", "path": "/pages/activity/list" }
+        ],
+        "status": "在线陪玩 8 位 · 随叫随到",
+        "visible": true,
+        "order": 30
+      }
+    ]
+  },
+  "entryPopup": {
+    "enabled": true,
+    "key": "2026-1-ts4",
+    "showOnce": true,
+    "closable": true,
+    "title": "当前网站信息正在调整",
+    "desc": "网站中内容和信息仅供参考，具体请咨询客服。",
+    "highlights": [],
+    "primaryAction": { "text": "联系客服", "path": "/pages/service/service", "type": "primary" },
+    "secondaryText": "先随便逛逛"
+  },
+  "homeSections": [
+    { "id": "notice", "visible": true, "order": 10 },
+    { "id": "hero", "visible": true, "order": 20 },
+    { "id": "today", "visible": true, "order": 30 },
+    { "id": "vip", "visible": false, "order": 40 },
+    { "id": "hot", "visible": true, "order": 50 },
+    { "id": "rights", "visible": true, "order": 60 },
+    { "id": "activities", "visible": true, "order": 70 },
+    { "id": "players", "visible": true, "order": 21 },
+    { "id": "foot", "visible": true, "order": 90 }
+  ],
+  "customerService": {
+    "title": "联系哈吉鼠代肝客服",
+    "desc": "下单、改期、售后与投诉均可联系客服，工作时间外留言会顺延处理。",
+    "notice": "请勿向任何人提供账号密码、支付密码与短信验证码；平台不会以任何理由索要以上信息。",
+    "workTime": "随时联系",
+    "channels": [
+      {
+        "id": "ch-wechat",
+        "name": "微信",
+        "type": "copy",
+        "value": "b1ue",
+        "desc": "添加后发送订单草稿，客服优先安排",
+        "workTime": "随时联系",
+        "visible": false
+      },
+      {
+        "id": "ch-douyin",
+        "name": "抖音",
+        "type": "link",
+        "value": "https://www.douyin.com/user/MS4wLjABAAAAERfaNl_SHQVWE7IQlpRinvTbTKR7YDsxXZYia14lWQg",
+        "desc": "抖音私信客服，发送订单草稿",
+        "visible": true
+      },
+      {
+        "id": "ch-xiaohongshu",
+        "name": "小红书",
+        "type": "copy",
+        "value": "",
+        "desc": "小红书私信客服获取报价",
+        "visible": false
+      },
+      {
+        "id": "ch-wechat-service",
+        "name": "微信服务号",
+        "type": "copy",
+        "value": "",
+        "desc": "关注服务号接收订单进度通知",
+        "visible": false
+      },
+      {
+        "id": "ch-wechat-official",
+        "name": "微信公众号",
+        "type": "copy",
+        "value": "",
+        "desc": "关注公众号查看活动与规则",
+        "visible": false
+      },
+      {
+        "id": "ch-qr",
+        "name": "客服微信",
+        "type": "qrcode",
+        "value": "respect01166",
+        "desc": "微信扫码添加客服，支持预览与长按保存",
+        "visible": true,
+        "qr": { "src": "/static/service-wechat-qr.png", "label": "客服微信二维码", "alt": "客服微信二维码" }
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 哈吉鼠代肝 · 保留所有权利",
+    "icp": "",
+    "disclaimer": "本站提供的代肝、护航与陪玩服务均为人工代练，请合理安排游戏时间，未成年人请在监护人陪同下使用。"
+  },
+  "games": [
+    {
+      "id": "g-df",
+      "name": "三角洲行动",
+      "shortName": "三角洲"
+    },
+    {
+      "id": "g-valorant",
+      "name": "无畏契约",
+      "shortName": "无畏契约"
+    }
+  ]
+}
