@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "电竞陪玩 / 护航服务展示项目（uni-app + Vue3 + Vite + TypeScript + Pinia）",
+  "license": "BSD-3-Clause",
   "scripts": {
     "dev:h5": "uni",
     "dev:mp-weixin": "uni -p mp-weixin",

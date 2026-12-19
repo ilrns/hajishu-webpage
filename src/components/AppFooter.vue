@@ -33,12 +33,12 @@ const authorVisible = ref(false)
         <view class="app-footer__badge">
           <image
             class="app-footer__badge-img"
-            src="/static/author-avatar.png"
+            src="/static/author-avatar.jpg"
             mode="aspectFill"
-            alt="Am、头像"
+            alt="ilrns 头像"
           />
         </view>
-        <text class="app-footer__author-text">由Amrrr驱动</text>
+        <text class="app-footer__author-text">由ilrns驱动</text>
       </view>
     </view>
 

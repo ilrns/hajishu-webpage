@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { copyText } from '@/utils/platform'
+import { copyText, openExternal } from '@/utils/platform'
 
 /** 关于作者：从版权声明旁的徽章打开 */
 const emit = defineEmits<{ (e: 'close'): void }>()
@@ -36,31 +36,36 @@ function copy(value: string, tip: string): void {
           <image
             class="author__avatar-img"
             :class="{ 'is-ready': avatarReady }"
-            src="/static/author-avatar.png"
+            src="/static/author-avatar.jpg"
             mode="aspectFill"
-            alt="Am、头像"
+            alt="ilrns 头像"
             @load="avatarReady = true"
           />
         </view>
       </view>
 
-      <text class="author__name">Am、</text>
+      <text class="author__name">ilrns</text>
       <text class="author__tag">网站设计与开发</text>
 
       <view class="author__info">
-        <view class="author__row" hover-class="press" :hover-stay-time="80" @tap="copy('508174320', 'QQ 号已复制')">
-          <text class="author__label">QQ</text>
-          <text class="author__value">508174320</text>
+        <view class="author__row" hover-class="press" :hover-stay-time="80" @tap="copy('ilrns@outlook.com', '邮箱已复制')">
+          <text class="author__label">邮箱</text>
+          <text class="author__value">ilrns@outlook.com</text>
           <text class="author__copy">复制</text>
         </view>
-        <view class="author__row" hover-class="press" :hover-stay-time="80" @tap="copy('amrrr@qq.com', '邮箱已复制')">
-          <text class="author__label">邮箱</text>
-          <text class="author__value">amrrr@qq.com</text>
-          <text class="author__copy">复制</text>
+        <view
+          class="author__row"
+          hover-class="press"
+          :hover-stay-time="80"
+          @tap="openExternal('https://github.com/ilrns')"
+        >
+          <text class="author__label">GitHub</text>
+          <text class="author__value">github.com/ilrns</text>
+          <text class="author__copy">访问</text>
         </view>
       </view>
 
-      <text class="author__foot">网站开发由 Amrrr、 开发和驱动</text>
+      <text class="author__foot">网站开发由 ilrns 开发和驱动</text>
 
       <view class="author__btn" hover-class="press" :hover-stay-time="80" @tap="close">知道啦</view>
 
@@ -265,7 +270,7 @@ function copy(value: string, tip: string): void {
 }
 
 .author__label {
-  width: 30px;
+  width: 40px;
   flex-shrink: 0;
   font-size: 11px;
   color: #8b95a4;
