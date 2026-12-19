@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import NavIcon from '@/components/NavIcon.vue'
 import { useSiteStore } from '@/stores/site'
 import { resolveAssetUrl } from '@/services/config'
 import { getStatusBarHeight, isTabPath, navigate, navigateTab } from '@/utils/platform'
@@ -27,14 +28,8 @@ const siteName = computed(() => siteStore.siteInfo?.name || '哈吉鼠代肝')
 const slogan = computed(() => siteStore.siteInfo?.slogan || '三角洲行动 · 专业代肝')
 const nav = computed(() => siteStore.nav)
 const logoUrl = computed(() => resolveAssetUrl(siteStore.siteInfo?.logo.image?.src || ''))
-/** PC 导航图标，与底部 dock 保持一致 */
-const navIcons: Record<string, string> = {
-  'nav-home': '⌂',
-  'nav-product': '⛭',
-  'nav-player': '♟',
-  'nav-activity': '✦',
-  'nav-me': '◉'
-}
+/** logo 加载完成后淡入 */
+const logoReady = ref(false)
 
 function isActive(path: string): boolean {
   if (!props.active) return false
@@ -86,12 +81,19 @@ watch(
     <view class="app-header__status" :style="{ height: statusBarHeight + 'px' }" />
     <view class="app-header__bar">
       <view v-if="showBack" class="app-header__back" hover-class="is-pressed" :hover-stay-time="80" @tap="goBack">
-        <text class="app-header__back-icon">‹</text>
+        <NavIcon class="app-header__back-icon" name="chevron-left" :size="14" />
         <text class="app-header__back-text">返回</text>
       </view>
 
       <view v-else class="app-header__brand" hover-class="is-pressed" :hover-stay-time="80" @tap="goHome">
-        <image v-if="logoUrl" class="app-header__logo" :src="logoUrl" mode="aspectFill" />
+        <image
+          v-if="logoUrl"
+          class="app-header__logo"
+          :class="{ 'is-ready': logoReady }"
+          :src="logoUrl"
+          mode="aspectFill"
+          @load="logoReady = true"
+        />
         <view v-else class="app-header__mark" />
         <view class="app-header__brand-text">
           <text class="app-header__name">{{ siteName }}</text>
@@ -113,7 +115,7 @@ watch(
               :hover-stay-time="80"
               @tap="goNav(item.path)"
             >
-              <text class="app-header__nav-icon">{{ navIcons[item.id] || '•' }}</text>
+              <NavIcon class="app-header__nav-icon" :name="item.id" :size="14" />
               <text>{{ item.title }}</text>
               <text v-if="item.badge" class="app-header__nav-badge">{{ item.badge }}</text>
             </view>
@@ -139,7 +141,7 @@ watch(
   box-shadow: 0 1px 0 rgba(18, 40, 75, 0.06), 0 6px 18px rgba(23, 43, 77, 0.05);
   backdrop-filter: blur(var(--glass-blur)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-  animation: header-drop 0.4s var(--ease-out) both;
+  animation: header-drop 0.4s var(--ease-out);
 }
 
 @keyframes header-drop {
@@ -154,11 +156,22 @@ watch(
 }
 
 .app-header__bar {
+  position: relative;
   display: flex;
   align-items: center;
   height: 54px;
   padding: 0 16px;
   box-sizing: border-box;
+}
+
+/* logo 加载完成后淡入，避免白块突现 */
+.app-header__logo {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.app-header__logo.is-ready {
+  opacity: 1;
 }
 
 .app-header__brand {
@@ -207,29 +220,41 @@ watch(
 }
 
 .app-header__back {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  margin-right: 8px;
-  padding: 6px 10px 6px 2px;
+  gap: 3px;
+  margin-right: 10px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(23, 43, 77, 0.08);
+  transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .app-header__back-icon {
-  font-size: 22px;
-  line-height: 1;
-  color: var(--pri-deep);
-  margin-right: 2px;
+  color: #0a5bd0;
 }
 
 .app-header__back-text {
   font-size: 13px;
-  color: var(--ink-2);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #0a5bd0;
 }
 
+/* 详情页标题：脱离 flex 绝对居中，左右按钮等宽不影响居中 */
 .app-header__title {
-  flex: 1;
-  font-size: 15px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 45%;
+  font-size: 16px;
   font-weight: 700;
+  text-align: center;
   color: var(--ink);
+  pointer-events: none;
   @include ellipsis(1);
 }
 
@@ -291,18 +316,17 @@ watch(
 }
 
 .app-header__nav-item.is-active {
-  color: var(--ink);
+  color: #0a5fd0;
   font-weight: 700;
-  background: var(--glass-surface);
-  border-color: var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 12px rgba(23, 43, 77, 0.1);
+  background-color: rgba(10, 108, 255, 0.1);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.52) 58%, rgba(255, 255, 255, 0.8) 100%);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.94), inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(10, 108, 255, 0.16);
 }
 
 .app-header__nav-icon {
-  margin-right: 5px;
-  font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
-  font-size: 13px;
-  line-height: 1;
+  margin-right: 6px;
   opacity: 0.72;
 }
 

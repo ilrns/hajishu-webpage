@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import AppImage from '@/components/AppImage.vue'
 import SectionHead from '@/components/SectionHead.vue'
 import StateView from '@/components/StateView.vue'
+import NavIcon from '@/components/NavIcon.vue'
 import ProductCard from '@/components/ProductCard.vue'
 import RevealBlock from '@/components/RevealBlock.vue'
 import type { ActivitySummary, PlayerSummary, ProductSummary } from '@/types'
@@ -57,6 +58,15 @@ const vip = computed(() => siteStore.vip)
 const heroSlides = computed(() => siteStore.heroSlides)
 const heroAutoplay = computed(() => siteStore.heroAutoplay)
 const heroInterval = computed(() => siteStore.heroInterval)
+/** 主视觉当前页：驱动自定义指示点 */
+const heroIndex = ref(0)
+
+function onHeroChange(event: { detail: { current: number } }): void {
+  heroIndex.value = event.detail.current
+}
+
+/** 主视觉背景图加载完成状态：加载后淡入 */
+const heroBgReady = ref<Record<string, boolean>>({})
 const todayPicks = computed(() => feedProducts.value.slice(0, 4))
 const hotProducts = computed(() => feedProducts.value.slice(0, 6))
 const players = computed(() => feedPlayers.value.slice(0, 8))
@@ -65,6 +75,14 @@ const feedEmpty = computed(
 )
 const activities = computed(() => feedActivities.value.slice(0, 2))
 const rights = computed(() => siteStore.rights.slice(0, 4))
+/** 权益图标：按标题关键字匹配，未命中时用盾牌兜底 */
+function rightIcon(title: string): string {
+  if (title.includes('保障')) return 'shield'
+  if (title.includes('手打') || title.includes('承诺')) return 'hand'
+  if (title.includes('退款') || title.includes('结算')) return 'refund'
+  if (title.includes('隐私') || title.includes('安全')) return 'lock'
+  return 'shield'
+}
 /** 首页模块显示与顺序：由 site.json 的 homeSections 控制 */
 const homeSections = computed(() => siteStore.homeSections)
 
@@ -148,73 +166,97 @@ function goActivity(id: string): void {
         </view>
 
         <!-- 主视觉：多条轮播，内容由 site.json 的 hero.slides 控制 -->
-        <swiper
-          v-if="section === 'hero' && heroSlides.length"
-          class="hero-swiper"
-          :autoplay="heroAutoplay && heroSlides.length > 1"
-          :interval="heroInterval"
-          :duration="420"
-          :circular="heroSlides.length > 1"
-          :indicator-dots="heroSlides.length > 1"
-          indicator-color="rgba(23, 43, 77, 0.16)"
-          indicator-active-color="#0a6cff"
-        >
-          <swiper-item v-for="slide in heroSlides" :key="slide.id">
-            <view class="hero" :class="{ 'hero--image': !!slide.image?.src }">
-              <image
-                v-if="slide.image?.src"
-                class="hero__bg"
-                :src="slide.image.src"
-                mode="aspectFill"
-                :alt="slide.image.alt || slide.title"
-              />
-              <view class="hero__glow" />
-              <view class="hero__top">
-                <view class="hero__text">
-                  <view v-if="slide.tags?.length" class="hero__tags">
-                    <text
-                      v-for="(tag, index) in slide.tags"
-                      :key="tag"
-                      class="hero__tag"
-                      :class="{ 'hero__tag--pink': index % 2 === 1 }"
-                    >
-                      {{ tag }}
-                    </text>
+        <view v-if="section === 'hero' && heroSlides.length" class="hero-wrap">
+          <swiper
+            class="hero-swiper"
+            :autoplay="heroAutoplay && heroSlides.length > 1"
+            :interval="heroInterval"
+            :duration="420"
+            :circular="heroSlides.length > 1"
+            :indicator-dots="false"
+            @change="onHeroChange"
+          >
+            <swiper-item v-for="slide in heroSlides" :key="slide.id">
+              <view class="hero" :class="{ 'hero--image': !!slide.image?.src }">
+                <image
+                  v-if="slide.image?.src"
+                  class="hero__bg"
+                  :class="{ 'is-ready': heroBgReady[slide.id] }"
+                  :src="slide.image.src"
+                  mode="aspectFill"
+                  :alt="slide.image.alt || slide.title"
+                  @load="heroBgReady[slide.id] = true"
+                />
+                <view class="hero__glow" />
+                <!-- 可爱装饰：波点底纹 + 漂浮小星星 -->
+                <view class="hero__deco" />
+                <view class="hero__spark hero__spark--a" />
+                <view class="hero__spark hero__spark--b" />
+                <view class="hero__spark hero__spark--c" />
+                <view class="hero__top">
+                  <view class="hero__text">
+                    <view v-if="slide.tags?.length" class="hero__tags">
+                      <text
+                        v-for="(tag, index) in slide.tags"
+                        :key="tag"
+                        class="hero__tag"
+                        :class="{ 'hero__tag--pink': index % 2 === 1 }"
+                      >
+                        {{ tag }}
+                      </text>
+                    </view>
+                    <text class="hero__title">{{ slide.title }}</text>
+                    <text v-if="slide.desc" class="hero__desc">{{ slide.desc }}</text>
                   </view>
-                  <text class="hero__title">{{ slide.title }}</text>
-                  <text v-if="slide.desc" class="hero__desc">{{ slide.desc }}</text>
+                  <view class="hero__avatar">
+                    <AppImage
+                      :src="slide.avatar?.src || siteStore.siteInfo?.logo.image?.src || ''"
+                      :label="slide.avatar?.label || siteStore.siteInfo?.logo.text || '哈吉鼠'"
+                      :ratio="100"
+                      :radius="999"
+                    />
+                  </view>
                 </view>
-                <view class="hero__avatar">
-                  <AppImage
-                    :src="slide.avatar?.src || siteStore.siteInfo?.logo.image?.src || ''"
-                    :label="slide.avatar?.label || siteStore.siteInfo?.logo.text || '哈吉鼠'"
-                    :ratio="100"
-                    :radius="999"
-                  />
-                </view>
-              </view>
 
-              <view v-if="slide.actions?.length" class="hero__actions">
-                <view
-                  v-for="action in slide.actions"
-                  :key="action.text"
-                  class="hero__btn"
-                  :class="{ 'hero__btn--primary': action.type === 'primary' }"
-                  hover-class="press"
-                  :hover-stay-time="80"
-                  @tap="navigate(action.path)"
-                >
-                  {{ action.text }}
+                <view v-if="slide.actions?.length" class="hero__actions">
+                  <view
+                    v-for="action in slide.actions"
+                    :key="action.text"
+                    class="hero__btn"
+                    :class="{ 'hero__btn--primary': action.type === 'primary' }"
+                    hover-class="press"
+                    :hover-stay-time="80"
+                    @tap="navigate(action.path)"
+                  >
+                    {{ action.text }}
+                  </view>
+                </view>
+
+                <view v-if="slide.status" class="hero__status">
+                  <text class="hero__status-dot" />
+                  <text>{{ slide.status }}</text>
                 </view>
               </view>
+            </swiper-item>
+          </swiper>
 
-              <view v-if="slide.status" class="hero__status">
-                <text class="hero__status-dot" />
-                <text>{{ slide.status }}</text>
-              </view>
+          <!-- 自定义指示：小老鼠来回跑，当前页变品牌蓝 -->
+          <view v-if="heroSlides.length > 1" class="hero-dots">
+            <view
+              v-for="(slide, index) in heroSlides"
+              :key="slide.id"
+              class="hero-dot"
+              :class="{ 'is-on': index === heroIndex }"
+            >
+              <NavIcon
+                class="hero-dot__mouse"
+                name="mouse"
+                :size="13"
+                :style="{ animationDelay: `${index * 0.22}s` }"
+              />
             </view>
-          </swiper-item>
-        </swiper>
+          </view>
+        </view>
 
         <!-- 今日推荐 -->
         <RevealBlock v-if="section === 'today'">
@@ -283,12 +325,14 @@ function goActivity(id: string): void {
               :hover-stay-time="80"
               @tap="navigate('/pages/rights/rights')"
             >
-              <text class="rights__icon">§</text>
+              <view class="rights__icon">
+                <NavIcon :name="rightIcon(item.title)" :size="15" />
+              </view>
               <view class="rights__body">
                 <text class="rights__title">{{ item.title }}</text>
                 <text class="rights__desc">{{ item.desc }}</text>
               </view>
-              <text class="rights__arrow">›</text>
+              <NavIcon class="rights__arrow" name="chevron-right" :size="14" />
             </view>
           </view>
         </RevealBlock>
@@ -422,6 +466,56 @@ function goActivity(id: string): void {
   overflow: hidden;
 }
 
+/* 轮播容器：作为自定义指示点的定位基准 */
+.hero-wrap {
+  position: relative;
+}
+
+.hero-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hero-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 16px;
+}
+
+/* 每只小老鼠原地来回跑，延迟由模板错开 */
+.hero-dot__mouse {
+  color: rgba(23, 43, 77, 0.3);
+  animation: mouse-run 1.7s ease-in-out infinite;
+  transition: color 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.hero-dot.is-on .hero-dot__mouse {
+  color: #0a6cff;
+  transform: scale(1.16);
+}
+
+@keyframes mouse-run {
+  0%,
+  100% {
+    translate: -1.5px 0;
+    rotate: -4deg;
+  }
+  50% {
+    translate: 2px -1px;
+    rotate: 5deg;
+  }
+}
+
 .hero {
   position: relative;
   display: flex;
@@ -429,7 +523,7 @@ function goActivity(id: string): void {
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  padding: 18px 16px 24px;
+  padding: 18px 16px 30px;
   border-radius: 26px;
   background-image: radial-gradient(88% 72% at 8% -12%, rgba(112, 168, 255, 0.55) 0%, rgba(112, 168, 255, 0) 62%),
     radial-gradient(78% 70% at 102% 6%, rgba(255, 132, 196, 0.42) 0%, rgba(255, 132, 196, 0) 64%),
@@ -448,7 +542,13 @@ function goActivity(id: string): void {
   left: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
   animation: hero-zoom 16s ease-in-out infinite alternate;
+}
+
+.hero__bg.is-ready {
+  opacity: 1;
 }
 
 @keyframes hero-zoom {
@@ -482,6 +582,80 @@ function goActivity(id: string): void {
   background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
 }
 
+/* 可爱装饰：缓慢漂移的彩色波点 */
+.hero__deco {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image: radial-gradient(rgba(10, 108, 255, 0.16) 1.4px, transparent 1.5px),
+    radial-gradient(rgba(232, 0, 143, 0.14) 1.2px, transparent 1.3px);
+  background-size: 44px 44px, 30px 30px;
+  background-position: 0 0, 14px 18px;
+  animation: deco-drift 22s linear infinite;
+}
+
+.hero--image .hero__deco {
+  display: none;
+}
+
+@keyframes deco-drift {
+  from {
+    background-position: 0 0, 14px 18px;
+  }
+  to {
+    background-position: 44px 44px, 44px 48px;
+  }
+}
+
+/* 漂浮小星星 */
+.hero__spark {
+  position: absolute;
+  z-index: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, #ffd166, #ffb0c8);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: spark-float 3.6s ease-in-out infinite;
+}
+
+.hero__spark--a {
+  top: 15%;
+  left: 47%;
+}
+
+.hero__spark--b {
+  top: 58%;
+  right: 9%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 0.9s;
+}
+
+.hero__spark--c {
+  top: 4%;
+  left: 62%;
+  width: 7px;
+  height: 7px;
+  animation-delay: 1.7s;
+}
+
+@keyframes spark-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(12deg) scale(1.15);
+    opacity: 1;
+  }
+}
+
 .hero__top {
   position: relative;
   z-index: 1;
@@ -503,16 +677,31 @@ function goActivity(id: string): void {
 }
 
 .hero__tag {
-  padding: 2px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 10px;
+  font-weight: 600;
   color: #0a5fd0;
-  background: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.95), rgba(226, 240, 255, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 6px rgba(23, 43, 77, 0.07);
+}
+
+/* 标签前的小圆点，糖果感 */
+.hero__tag::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
 }
 
 .hero__tag--pink {
-  color: #c2006b;
-  background: rgba(255, 255, 255, 0.62);
+  color: #d81b7c;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.95), rgba(255, 232, 244, 0.92));
 }
 
 .hero__title {
@@ -538,8 +727,9 @@ function goActivity(id: string): void {
   flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(23, 43, 77, 0.14);
-  animation: float-soft 5s ease-in-out infinite;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 8px rgba(255, 255, 255, 0.3),
+    0 10px 24px rgba(23, 43, 77, 0.16);
+  animation: float-soft 4.2s ease-in-out infinite;
 }
 
 .hero__actions {
@@ -566,11 +756,36 @@ function goActivity(id: string): void {
 }
 
 .hero__btn--primary {
+  position: relative;
+  overflow: hidden;
   color: #fff;
   font-weight: 700;
   border-color: transparent;
   background: linear-gradient(120deg, #0a6cff, #5a5bff 60%, #e8008f);
   box-shadow: 0 8px 20px rgba(10, 108, 255, 0.42);
+}
+
+/* 主按钮上的周期性光泽 */
+.hero__btn--primary::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -50%;
+  width: 38%;
+  height: 220%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  transform: rotate(18deg);
+  animation: btn-shine 4.4s ease-in-out infinite;
+}
+
+@keyframes btn-shine {
+  0%,
+  68% {
+    left: -50%;
+  }
+  100% {
+    left: 130%;
+  }
 }
 
 .hero__status {
@@ -600,7 +815,7 @@ function goActivity(id: string): void {
   }
 
   .hero {
-    padding: 20px 20px 26px;
+    padding: 20px 20px 32px;
   }
 
   .hero__title {
@@ -745,7 +960,6 @@ function goActivity(id: string): void {
   width: 26px;
   height: 26px;
   border-radius: 9px;
-  font-size: 12px;
   color: #0a5fd0;
   background: rgba(10, 108, 255, 0.12);
   flex-shrink: 0;
@@ -773,8 +987,9 @@ function goActivity(id: string): void {
 }
 
 .rights__arrow {
+  display: flex;
+  align-items: center;
   color: #8b95a4;
-  font-size: 16px;
 }
 
 /* 活动 */
@@ -1025,6 +1240,10 @@ function goActivity(id: string): void {
   .hero__bg,
   .hero__avatar,
   .hero__status-dot,
+  .hero__deco,
+  .hero__spark,
+  .hero__btn--primary::after,
+  .hero-dot__mouse,
   .team__dot.is-online {
     animation: none;
   }

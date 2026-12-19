@@ -1,25 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import NavIcon from '@/components/NavIcon.vue'
 import { useSiteStore } from '@/stores/site'
 import { navigateTab } from '@/utils/platform'
 
 /**
  * 移动端底部导航
- * - 图标使用字符占位，避免引入图片资源
+ * - 图标由 NavIcon 统一渲染（线性 SVG，跟随 currentColor）
  * - 安全区适配，弱化网页感、贴近原生 App
  */
 const props = defineProps<{ active: string }>()
 
 const siteStore = useSiteStore()
 const items = computed(() => siteStore.dock)
-
-const icons: Record<string, string> = {
-  'dock-home': '⌂',
-  'dock-menu': '⛭',
-  'dock-players': '♟',
-  'dock-events': '✦',
-  'dock-me': '◉'
-}
 
 function isActive(path: string): boolean {
   return props.active === path
@@ -38,7 +31,7 @@ function isActive(path: string): boolean {
         :hover-stay-time="80"
         @tap="navigateTab(item.path)"
       >
-        <text class="dock__icon">{{ icons[item.id] || '•' }}</text>
+        <NavIcon class="dock__icon" :name="item.id" :size="20" />
         <text class="dock__text">{{ item.title }}</text>
       </view>
     </view>
@@ -57,17 +50,20 @@ function isActive(path: string): boolean {
 }
 
 .dock {
+  position: relative;
+  z-index: 1;
   display: flex;
   width: 100%;
-  padding: 8px 6px;
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 34px rgba(23, 43, 77, 0.16);
-  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  padding: 7px 8px;
+  border-radius: 34px;
   box-sizing: border-box;
   pointer-events: auto;
+  overflow: hidden;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+  backdrop-filter: blur(4px) saturate(200%) brightness(1.02);
+  -webkit-backdrop-filter: blur(4px) saturate(200%) brightness(1.02);
   animation: dock-up 0.5s var(--spring) both;
 }
 
@@ -83,33 +79,35 @@ function isActive(path: string): boolean {
 }
 
 .dock__item {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 5px 0 3px;
-  border-radius: 16px;
-  transition: background 0.24s var(--ease-out), color 0.24s var(--ease-out),
-    transform 0.2s var(--ease-out);
+  padding: 6px 0 4px;
+  border-radius: 22px;
+  transition: background 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out),
+    color 0.24s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
 .dock__icon {
-  font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
-  font-size: 18px;
-  line-height: 1.2;
-  color: #5d6878;
+  color: #4c5563;
 }
 
 .dock__text {
-  margin-top: 1px;
-  font-size: 11px;
-  color: #5d6878;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #4c5563;
 }
 
+/* 选中项：玻璃胶囊外框 + 内高光 */
 .dock__item.is-active {
-  background: rgba(10, 108, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  background-color: rgba(10, 108, 255, 0.1);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.52) 58%, rgba(255, 255, 255, 0.8) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.94), inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(10, 108, 255, 0.16);
 }
 
 .dock__item.is-active .dock__icon,
@@ -119,7 +117,21 @@ function isActive(path: string): boolean {
 }
 
 .dock__item.is-active .dock__icon {
-  animation: pop-in 0.4s var(--spring) both;
+  animation: dock-pop 0.42s var(--spring) both;
+}
+
+@keyframes dock-pop {
+  0% {
+    transform: scale(0.86);
+  }
+
+  60% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1.04);
+  }
 }
 
 .is-pressed {

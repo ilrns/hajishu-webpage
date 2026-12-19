@@ -5,6 +5,7 @@ import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import BottomDock from '@/components/BottomDock.vue'
 import AppImage from '@/components/AppImage.vue'
+import NavIcon from '@/components/NavIcon.vue'
 import { useSiteStore } from '@/stores/site'
 import { navigate } from '@/utils/platform'
 
@@ -18,13 +19,14 @@ interface MeEntry {
   title: string
   desc: string
   path: string
+  /** NavIcon 图形名 */
   icon: string
 }
 
 const entries: MeEntry[] = [
-  { title: '我的订单草稿', desc: '已生成的草稿可复制发送客服', path: '/pages/order/draft', icon: '✎' },
-  { title: '权益规则', desc: '保底、赔付与下单条款', path: '/pages/rights/rights', icon: '✓' },
-  { title: '联系客服', desc: '微信、抖音与工作时间', path: '/pages/service/service', icon: '☎' }
+  { title: '我的订单草稿', desc: '已生成的草稿可复制发送客服', path: '/pages/order/draft', icon: 'draft' },
+  { title: '权益规则', desc: '保底、赔付与下单条款', path: '/pages/rights/rights', icon: 'shield' },
+  { title: '联系客服', desc: '微信、抖音与工作时间', path: '/pages/service/service', icon: 'support' }
 ]
 
 onLoad(() => {
@@ -65,7 +67,9 @@ function go(path: string): void {
           :hover-stay-time="80"
           @tap="go(item.path)"
         >
-          <text class="menu__icon">{{ item.icon }}</text>
+          <view class="menu__icon">
+            <NavIcon :name="item.icon" :size="15" />
+          </view>
           <view class="menu__body">
             <text class="menu__title">{{ item.title }}</text>
             <text class="menu__desc">{{ item.desc }}</text>
@@ -154,8 +158,6 @@ function go(path: string): void {
   flex-shrink: 0;
   margin-right: 11px;
   border-radius: 10px;
-  font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
-  font-size: 13px;
   color: #0a5fd0;
   background: rgba(10, 108, 255, 0.12);
   transition: transform 0.22s var(--ease-out), background 0.22s var(--ease-out);

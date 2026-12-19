@@ -16,7 +16,12 @@ onLaunch(() => {
 })
 
 onShow(() => {
-  // 预留：回到前台时刷新配置
+  // H5 启动动画：首屏渲染完成后收起 index.html 中的加载层
+  if (typeof window === 'undefined') return
+  setTimeout(() => {
+    const hooks = window as typeof window & { hsHideSplash?: () => void }
+    hooks.hsHideSplash?.()
+  }, 160)
 })
 </script>
 

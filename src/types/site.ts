@@ -129,9 +129,11 @@ export interface EntryPopupConfig {
   secondaryText?: string
   /** 是否显示右上角关闭按钮，默认 true */
   closable?: boolean
-  /** 同一版本只弹一次，默认 true */
-  showOnce?: boolean
-  /** 版本标识：改这个值可以让弹窗重新弹出 */
+  /** 是否显示「不再显示」复选框，默认 true */
+  hideable?: boolean
+  /** 「不再显示」文案，默认「不再显示」 */
+  hideText?: string
+  /** 弹窗版本标识：改这个值会让已勾选「不再显示」的用户重新看到弹窗 */
   key?: string
 }
 

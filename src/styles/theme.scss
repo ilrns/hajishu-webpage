@@ -499,3 +499,52 @@ textarea {
     animation: none;
   }
 }
+
+/* uni-app H5 页面异步加载：用启动页的哈吉鼠替换默认的灰色分段转圈 */
+.uni-async-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  animation: hs-async-in 0.32s ease-out both;
+}
+
+.uni-async-loading .uni-loading {
+  width: 62px;
+  height: 58px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff6e6'/%3E%3Cstop offset='0.46' stop-color='%23ffdca6'/%3E%3Cstop offset='1' stop-color='%23f8bd79'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='64' cy='113' rx='34' ry='5' fill='%23785a3c' opacity='0.14'/%3E%3Ccircle cx='32' cy='33' r='20' fill='%23f6ab63'/%3E%3Ccircle cx='32' cy='34' r='10' fill='%23ffb6c6'/%3E%3Ccircle cx='96' cy='33' r='20' fill='%23f6ab63'/%3E%3Ccircle cx='96' cy='34' r='10' fill='%23ffb6c6'/%3E%3Cellipse cx='64' cy='68' rx='48' ry='44' fill='url(%23g)'/%3E%3Cellipse cx='46' cy='62' rx='4.5' ry='6.5' fill='%233b2a1e'/%3E%3Cellipse cx='82' cy='62' rx='4.5' ry='6.5' fill='%233b2a1e'/%3E%3Cellipse cx='29' cy='79' rx='9' ry='5' fill='%23ff7a98' opacity='0.45'/%3E%3Cellipse cx='99' cy='79' rx='9' ry='5' fill='%23ff7a98' opacity='0.45'/%3E%3Cellipse cx='64' cy='85' rx='18' ry='12' fill='%23fffbf2' opacity='0.92'/%3E%3Cellipse cx='64' cy='80' rx='5' ry='4' fill='%23e2708a'/%3E%3Cpath d='M64 84v4' stroke='%23b4643a' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M64 88q -6 5 -11 1' stroke='%23b4643a' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M64 88q 6 5 11 1' stroke='%23b4643a' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Cellipse cx='44' cy='103' rx='11' ry='7' fill='%23fff1d8'/%3E%3Cellipse cx='84' cy='103' rx='11' ry='7' fill='%23fff1d8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 6px 10px rgba(178, 108, 40, 0.22));
+  animation: hs-async-bob 1.9s ease-in-out infinite;
+}
+
+@keyframes hs-async-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hs-async-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(2deg);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .uni-async-loading,
+  .uni-async-loading .uni-loading {
+    animation: none;
+  }
+}

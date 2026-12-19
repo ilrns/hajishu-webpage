@@ -79,7 +79,7 @@
           { "text": "挑陪玩", "path": "/pages/player/list", "type": "primary" },
           { "text": "查看活动", "path": "/pages/activity/list" }
         ],
-        "status": "在线陪玩 8 位 · 随叫随到",
+        "status": "在线陪玩 1 位 · 随叫随到",
         "visible": true,
         "order": 30
       }
@@ -87,14 +87,16 @@
   },
   "entryPopup": {
     "enabled": true,
-    "key": "2026-1-ts4",
-    "showOnce": true,
+    "key": "2026-1-kf1",
     "closable": true,
+    "hideable": true,
+    "hideText": "不再显示",
+    "image": { "src": "/static/logo.png", "label": "哈吉鼠活动图", "alt": "活动说明" },
     "title": "当前网站信息正在调整",
     "desc": "网站中内容和信息仅供参考，具体请咨询客服。",
     "highlights": [],
-    "primaryAction": { "text": "联系客服", "path": "/pages/service/service", "type": "primary" },
-    "secondaryText": "先随便逛逛"
+    "primaryAction": { "text": "问问客服", "path": "/pages/service/service", "type": "primary" },
+    "secondaryText": "我先看看"
   },
   "homeSections": [
     { "id": "notice", "visible": true, "order": 10 },

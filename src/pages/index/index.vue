@@ -16,27 +16,37 @@ const siteStore = useSiteStore()
 const popupVisible = ref(false)
 /** 本次会话已关闭过：避免关闭后切 tab 回来又弹 */
 const popupDismissed = ref(false)
+/** 「不再显示」勾选态：默认不勾选，每次进入都提示 */
+const popupNeverShow = ref(false)
 const popupConfig = computed(() => siteStore.entryPopup)
 
-/** 按配置决定是否弹出引导弹窗（showOnce 时按 key 记住已弹过） */
+/** 首屏稳定、启动动画淡出后再弹出，避免两段动画打架 */
+const POPUP_DELAY = 720
+
+/** 只有用户主动勾选过「不再显示」才跳过，默认每次进入都提示 */
 async function maybeShowPopup(): Promise<void> {
   if (popupVisible.value || popupDismissed.value) return
   await siteStore.ensureLoaded()
   const popup = siteStore.entryPopup
   if (!popup) return
-  if (popup.showOnce !== false && storage.get<boolean>(popupStorageKey(popup.key || popup.title), false)) {
+  if (popup.hideable !== false && storage.get<boolean>(popupStorageKey(popup.key || popup.title), false)) {
     return
   }
-  popupVisible.value = true
+  window.setTimeout(() => {
+    if (popupDismissed.value || popupVisible.value) return
+    popupNeverShow.value = false
+    popupVisible.value = true
+  }, POPUP_DELAY)
 }
 
 function popupStorageKey(id: string): string {
   return `hs:entry-popup:${id}`
 }
 
+/** 关闭弹窗：勾选了「不再显示」才写入本地，下次进入不再弹出 */
 function closePopup(): void {
   const popup = siteStore.entryPopup
-  if (popup && popup.showOnce !== false) {
+  if (popup && popup.hideable !== false && popupNeverShow.value) {
     storage.set(popupStorageKey(popup.key || popup.title), true)
   }
   popupDismissed.value = true
@@ -67,6 +77,8 @@ onShareAppMessage(() => ({
     <EntryPopup
       v-if="popupVisible && popupConfig"
       :config="popupConfig"
+      :never-show="popupNeverShow"
+      @update:never-show="popupNeverShow = $event"
       @close="closePopup"
       @navigate="goPopupAction"
     />
